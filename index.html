@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TLT Weighing — Scale Management</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --ink: #122033;
+      --muted: #5c6b80;
+      --line: #d7dee8;
+      --sidebar: #102033;
+      --sidebar-ink: #e8eef6;
+      --sidebar-muted: #93a4bb;
+      --accent: #0f766e;
+      --accent-strong: #0b5f59;
+      --accent-soft: #e6f5f3;
+      --danger: #b42318;
+      --danger-soft: #fdecea;
+      --shadow: 0 18px 40px rgba(16, 32, 51, 0.08);
+      --radius: 14px;
+      --sidebar-width: 260px;
+      --topbar-height: 64px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    button, input, select { font: inherit; }
+
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.16), transparent 34%),
+        linear-gradient(160deg, #102033 0%, #17324d 48%, #0f766e 140%);
+    }
+
+    .login-card {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(8, 18, 32, 0.28);
+      padding: 36px 32px 28px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .brand-mark svg { width: 30px; height: 30px; }
+
+    .login-card h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+
+    .login-card p {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .field { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .primary-btn, .ghost-btn, .icon-btn, .danger-btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      padding: 12px 16px;
+      font-weight: 700;
+    }
+
+    .primary-btn:hover { background: var(--accent-strong); }
+    .primary-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .form-error {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: var(--danger);
+      font-size: 13px;
+    }
+
+    .hint {
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 13px;
+    }
+
+    /* App shell */
+    .app {
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-width);
+      background: var(--sidebar);
+      color: var(--sidebar-ink);
+      display: flex;
+      flex-direction: column;
+      z-index: 30;
+      transform: translateX(0);
+      transition: transform 0.22s ease;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-brand strong { display: block; font-size: 16px; }
+    .sidebar-brand span { color: var(--sidebar-muted); font-size: 12px; }
+
+    .nav {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--sidebar-ink);
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-btn.active { color: #7ee0d6; }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .who {
+      font-size: 13px;
+      color: var(--sidebar-muted);
+      margin-bottom: 10px;
+    }
+
+    .who strong { color: white; display: block; font-size: 14px; }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      padding: 10px 12px;
+      width: 100%;
+    }
+
+    .ghost-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 30, 0.45);
+      z-index: 20;
+      display: none;
+    }
+
+    .main {
+      min-height: 100vh;
+      margin-left: var(--sidebar-width);
+      transition: margin-left 0.22s ease;
+    }
+
+    .topbar {
+      height: var(--topbar-height);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      background: #f3f6fa;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-btn:hover { background: #e7edf4; }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .content {
+      padding: 24px;
+      max-width: 980px;
+    }
+
+    .page-intro {
+      margin-bottom: 18px;
+    }
+
+    .page-intro h3 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+    }
+
+    .page-intro p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card h4 {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .span-2 { grid-column: span 2; }
+
+    .inline-btn {
+      width: auto;
+      min-width: 140px;
+      justify-self: start;
+    }
+
+    .notice {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .role {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .danger-btn {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 7px 10px;
+      font-weight: 700;
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 8px 0 0;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar.open + .backdrop { display: block; }
+      .main { margin-left: 0; }
+      .grid { grid-template-columns: 1fr; }
+      .span-2 { grid-column: auto; }
+      .content { padding: 16px; }
+    }
+
+    @media (min-width: 769px) {
+      .sidebar:not(.open) { transform: translateX(-100%); }
+      .main.shifted { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3v3M8 6h8M6 10h12l-1.2 8.2A2 2 0 0 1 14.82 20H9.18a2 2 0 0 1-1.98-1.8L6 10z"/>
+          <path d="M9 13h.01M12 13h.01M15 13h.01"/>
+        </svg>
+      </div>
+      <h1>TLT Weighing</h1>
+      <p>Sign in to manage scales and users.</p>
+      <div class="field">
+        <label for="loginUser">Username</label>
+        <input id="loginUser" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button id="signInBtn" class="primary-btn" type="submit">Sign in</button>
+      <p id="loginError" class="form-error" role="alert"></p>
+      <p class="hint">First account: <strong>admin</strong> / <strong>admin123</strong></p>
+    </form>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar open" aria-label="Main">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true" style="margin:0;width:42px;height:42px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3v3M8 6h8M6 10h12l-1.2 8.2A2 2 0 0 1 14.82 20H9.18a2 2 0 0 1-1.98-1.8L6 10z"/>
+          </svg>
+        </div>
+        <div>
+          <strong>TLT Weighing</strong>
+          <span>Scale management</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" type="button" data-section="users">
+          <span aria-hidden="true">◉</span> User Control
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="who">Signed in as<strong id="currentUser">Admin</strong></div>
+        <button id="logoutBtn" class="ghost-btn" type="button">Log out</button>
+      </div>
+    </aside>
+    <div id="backdrop" class="backdrop"></div>
+
+    <div id="main" class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn" type="button" aria-label="Toggle sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+        <h2>User Control</h2>
+      </header>
+
+      <main class="content">
+        <div class="page-intro">
+          <h3>Users</h3>
+          <p>Add operators and supervisors who can use the weighing stations.</p>
+        </div>
+
+        <section class="card">
+          <h4>Add user</h4>
+          <p id="userNotice" class="notice hidden"></p>
+          <form id="userForm">
+            <div class="grid">
+              <div class="field">
+                <label for="fullName">Full name</label>
+                <input id="fullName" required>
+              </div>
+              <div class="field">
+                <label for="username">Username</label>
+                <input id="username" required>
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" required minlength="4">
+              </div>
+              <div class="field">
+                <label for="role">Role</label>
+                <select id="role">
+                  <option>Operator</option>
+                  <option>Supervisor</option>
+                  <option>Administrator</option>
+                </select>
+              </div>
+              <div class="span-2">
+                <button class="primary-btn inline-btn" type="submit">Add user</button>
+              </div>
+            </div>
+            <p id="userError" class="form-error" role="alert"></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h4>User list</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="userTable"></tbody>
+            </table>
+          </div>
+          <p id="emptyUsers" class="empty hidden">No users yet.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, onValue, get, set, remove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyASUi1_Z17Oa629AkgKHyWlDkasP5Gx-Ts",
+      authDomain: "tltweighing.firebaseapp.com",
+      databaseURL: "https://tltweighing-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "tltweighing",
+      storageBucket: "tltweighing.firebasestorage.app",
+      messagingSenderId: "1030355526686",
+      appId: "1:1030355526686:web:1c7995a213a9d2d44f3a0f"
+    };
+
+    const appFirebase = initializeApp(firebaseConfig);
+    const db = getDatabase(appFirebase);
+    const usersRef = ref(db, "users");
+
+    const SESSION_KEY = "tlt-session";
+    const PHONE_QUERY = window.matchMedia("(max-width: 768px)");
+
+    const loginScreen = document.getElementById("loginScreen");
+    const app = document.getElementById("app");
+    const sidebar = document.getElementById("sidebar");
+    const main = document.getElementById("main");
+    const backdrop = document.getElementById("backdrop");
+    const signInBtn = document.getElementById("signInBtn");
+
+    let users = [];
+    let databaseReady = false;
+
+    function setSidebar(open) {
+      sidebar.classList.toggle("open", open);
+      main.classList.toggle("shifted", !open);
+    }
+
+    function applyDefaultSidebar() {
+      setSidebar(!PHONE_QUERY.matches);
+    }
+
+    function userKey(username) {
+      return username.trim().toLowerCase();
+    }
+
+    function isValidUsername(username) {
+      return /^[a-z0-9][a-z0-9_-]{1,31}$/.test(username);
+    }
+
+    async function hashPassword(password) {
+      const data = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    function databaseMessage(error) {
+      const code = String(error?.code || "");
+      if (code.includes("PERMISSION_DENIED")) {
+        return "The database refused this change. Update the Realtime Database rules.";
+      }
+      return "Could not reach the weighing database. Check the connection and try again.";
+    }
+
+    function renderUsers() {
+      const body = document.getElementById("userTable");
+      const empty = document.getElementById("emptyUsers");
+      body.innerHTML = "";
+      empty.classList.toggle("hidden", users.length > 0);
+      users.forEach((user) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${escapeHtml(user.name)}</td>
+          <td>${escapeHtml(user.username)}</td>
+          <td><span class="role">${escapeHtml(user.role)}</span></td>
+          <td></td>
+        `;
+        const cell = row.lastElementChild;
+        if (user.id !== "admin") {
+          const button = document.createElement("button");
+          button.className = "danger-btn";
+          button.type = "button";
+          button.textContent = "Remove";
+          button.addEventListener("click", () => removeUser(user.id));
+          cell.appendChild(button);
+        }
+        body.appendChild(row);
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function showApp(userId) {
+      const user = users.find((item) => item.id === userId);
+      document.getElementById("currentUser").textContent = user ? user.name : userId;
+      loginScreen.classList.add("hidden");
+      app.classList.remove("hidden");
+      applyDefaultSidebar();
+      renderUsers();
+    }
+
+    function showLogin() {
+      app.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      document.getElementById("loginForm").reset();
+    }
+
+    async function removeUser(id) {
+      const error = document.getElementById("userError");
+      try {
+        await remove(ref(db, `users/${id}`));
+        error.textContent = "";
+      } catch (err) {
+        error.textContent = databaseMessage(err);
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const error = document.getElementById("loginError");
+      if (!databaseReady) {
+        error.textContent = "Still connecting to the database.";
+        return;
+      }
+      const username = userKey(document.getElementById("loginUser").value);
+      const password = document.getElementById("loginPass").value;
+      signInBtn.disabled = true;
+      signInBtn.textContent = "Signing in...";
+      try {
+        const snap = await get(ref(db, `users/${username}`));
+        const record = snap.val();
+        const passwordHash = await hashPassword(password);
+        if (!record || record.passwordHash !== passwordHash) {
+          error.textContent = "Username or password is incorrect.";
+          return;
+        }
+        error.textContent = "";
+        localStorage.setItem(SESSION_KEY, username);
+        showApp(username);
+      } catch (err) {
+        error.textContent = databaseMessage(err);
+      } finally {
+        signInBtn.disabled = false;
+        signInBtn.textContent = "Sign in";
+      }
+    });
+
+    document.getElementById("userForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const username = userKey(document.getElementById("username").value);
+      const password = document.getElementById("password").value;
+      const role = document.getElementById("role").value;
+      const error = document.getElementById("userError");
+      const notice = document.getElementById("userNotice");
+      const submitBtn = event.target.querySelector("button[type=submit]");
+      if (!isValidUsername(username)) {
+        notice.classList.add("hidden");
+        error.textContent = "Username must be 2–32 letters, numbers, _ or -.";
+        return;
+      }
+      if (users.some((user) => user.id === username)) {
+        notice.classList.add("hidden");
+        error.textContent = "That username is already in use.";
+        return;
+      }
+      submitBtn.disabled = true;
+      try {
+        await set(ref(db, `users/${username}`), {
+          name,
+          username,
+          passwordHash: await hashPassword(password),
+          role
+        });
+        event.target.reset();
+        error.textContent = "";
+        notice.textContent = `${name} was added as ${role}.`;
+        notice.classList.remove("hidden");
+      } catch (err) {
+        notice.classList.add("hidden");
+        error.textContent = databaseMessage(err);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      setSidebar(!sidebar.classList.contains("open"));
+    });
+
+    backdrop.addEventListener("click", () => {
+      if (PHONE_QUERY.matches) setSidebar(false);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      showLogin();
+    });
+
+    PHONE_QUERY.addEventListener("change", applyDefaultSidebar);
+
+    async function start() {
+      const error = document.getElementById("loginError");
+      signInBtn.disabled = true;
+      signInBtn.textContent = "Connecting...";
+      try {
+        const adminSnap = await get(ref(db, "users/admin"));
+        if (!adminSnap.exists()) {
+          await set(ref(db, "users/admin"), {
+            name: "System Admin",
+            username: "admin",
+            passwordHash: await hashPassword("admin123"),
+            role: "Administrator"
+          });
+        }
+      } catch (err) {
+        error.textContent = databaseMessage(err);
+        signInBtn.disabled = false;
+        signInBtn.textContent = "Sign in";
+        return;
+      }
+
+      onValue(usersRef, (snap) => {
+        users = [];
+        snap.forEach((child) => {
+          users.push({ id: child.key, ...child.val() });
+        });
+        users.sort((a, b) => a.username.localeCompare(b.username));
+        const session = localStorage.getItem(SESSION_KEY);
+        const signedIn = users.some((user) => user.id === session);
+        if (!databaseReady) {
+          databaseReady = true;
+          signInBtn.disabled = false;
+          signInBtn.textContent = "Sign in";
+          if (signedIn) showApp(session);
+          else showLogin();
+          return;
+        }
+        if (!app.classList.contains("hidden")) {
+          if (!signedIn) {
+            localStorage.removeItem(SESSION_KEY);
+            showLogin();
+            return;
+          }
+          const current = users.find((user) => user.id === session);
+          document.getElementById("currentUser").textContent = current ? current.name : session;
+          renderUsers();
+        }
+      }, (err) => {
+        error.textContent = databaseMessage(err);
+        signInBtn.disabled = false;
+        signInBtn.textContent = "Sign in";
+      });
+    }
+
+    start();
+  </script>
+</body>
+</html>
