@@ -21,7 +21,7 @@
       --danger-soft: #fdecea;
       --shadow: 0 18px 40px rgba(16, 32, 51, 0.08);
       --radius: 14px;
-      --sidebar-width: 260px;
+      --sidebar-width: 276px;
       --topbar-height: 64px;
     }
 
@@ -91,7 +91,7 @@
       font-weight: 650;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       border: 1px solid var(--line);
       background: #f8fafc;
@@ -99,15 +99,63 @@
       padding: 12px 13px;
       color: var(--ink);
       outline: none;
+      resize: vertical;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
       background: white;
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
     }
 
-    .primary-btn, .ghost-btn, .icon-btn, .danger-btn {
+    input[readonly], input:disabled, select:disabled, textarea:disabled {
+      background: #eef2f6;
+      color: var(--ink);
+      cursor: default;
+    }
+
+    .combo { position: relative; }
+
+    .combo-native {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .combo-list {
+      position: absolute;
+      z-index: 40;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      max-height: 240px;
+      overflow: auto;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .combo-option, .combo-empty {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: white;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .combo-option.active, .combo-option:hover { background: var(--accent-soft); }
+
+    .combo-empty { color: var(--muted); cursor: default; }
+
+    .primary-btn, .ghost-btn, .icon-btn, .danger-btn, .edit-btn, .cancel-btn {
       border: 0;
       cursor: pointer;
       border-radius: 10px;
@@ -131,13 +179,10 @@
       font-size: 13px;
     }
 
-    .hint {
-      margin: 18px 0 0;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-      font-size: 13px;
+    .field-note {
+      margin: -8px 0 0;
+      color: var(--muted);
+      font-size: 12px;
     }
 
     /* App shell */
@@ -169,8 +214,13 @@
     .sidebar-brand strong { display: block; font-size: 16px; }
     .sidebar-brand span { color: var(--sidebar-muted); font-size: 12px; }
 
+    .sidebar { overflow: hidden; }
+
     .nav {
-      padding: 16px 12px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -181,21 +231,72 @@
       align-items: center;
       gap: 10px;
       width: 100%;
+      min-height: 46px;
       text-align: left;
-      border: 0;
-      background: transparent;
-      color: var(--sidebar-ink);
-      border-radius: 10px;
-      padding: 11px 12px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      color: #e7eef8;
+      border-radius: 12px;
+      padding: 11px 12px 11px 14px;
+      font-size: 15px;
+      font-weight: 650;
       cursor: pointer;
     }
 
-    .nav-btn.active,
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
     }
 
-    .nav-btn.active { color: #7ee0d6; }
+    .nav-btn.active {
+      background: #0f766e;
+      border-color: #14b8a6;
+      color: white;
+      box-shadow: inset 4px 0 0 #d9fff8;
+    }
+
+    .nav-btn.group-current {
+      background: rgba(15, 118, 110, 0.22);
+      border-color: rgba(126, 224, 214, 0.45);
+      color: white;
+    }
+
+    .nav-btn .chevron {
+      margin-left: auto;
+      color: #c5d4e6;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group.open > .nav-btn .chevron { transform: rotate(180deg); }
+
+    .nav-sub {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0 0 4px 8px;
+      padding: 8px 8px 8px 10px;
+      border-left: 3px solid #14b8a6;
+      background: rgba(8, 18, 32, 0.35);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .nav-group.open .nav-sub { display: flex; }
+
+    .nav-btn.sub {
+      min-height: 40px;
+      font-size: 14px;
+      font-weight: 650;
+      color: #d5e2f2;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 8px 10px;
+    }
+
+    .nav-btn.sub.active {
+      background: #0f766e;
+      color: white;
+    }
+
+    td.wrap { white-space: normal; }
 
     .sidebar-foot {
       margin-top: auto;
@@ -266,7 +367,6 @@
 
     .content {
       padding: 24px;
-      max-width: 980px;
     }
 
     .page-intro {
@@ -297,6 +397,41 @@
       margin: 0 0 14px;
       font-size: 16px;
     }
+
+    .add-toggle {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .add-chevron {
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .add-card:not(.collapsed) .add-chevron { transform: rotate(180deg); }
+
+    .add-body { margin-top: 14px; }
+
+    .add-card.collapsed {
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .add-card.collapsed .add-body { display: none; }
+
+    .add-card.collapsed .notice { margin: 12px 0 0; }
 
     .grid {
       display: grid;
@@ -342,7 +477,141 @@
       color: var(--muted);
     }
 
-    .role {
+    .sort-btn {
+      border: 0;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .sort-btn.active { color: var(--ink); }
+    .sort-btn .mark { margin-left: 4px; }
+
+    .list-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .list-head h4 { margin: 0; }
+
+    .list-head input[type="search"] {
+      width: 240px;
+      max-width: 46%;
+      margin-left: auto;
+    }
+
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .pager-nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .page-size {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .page-size select {
+      width: auto;
+      padding: 8px 10px;
+    }
+
+    .pager button {
+      border: 1px solid var(--line);
+      background: #f3f6fa;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .pager button:disabled { opacity: 0.45; cursor: default; }
+
+    th.check-col, td.check-col {
+      width: 72px;
+      min-width: 72px;
+      padding: 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .row-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .row-check input {
+      width: 28px;
+      height: 28px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .status-pending, .status-done {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-pending { background: #fff6e5; color: #9a6700; }
+    .status-done { background: var(--accent-soft); color: var(--accent-strong); }
+
+    .access-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .access-list label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .access-list input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .access-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .access-tag {
       display: inline-block;
       padding: 4px 8px;
       border-radius: 999px;
@@ -352,10 +621,81 @@
       font-weight: 700;
     }
 
+    .danger-btn, .edit-btn {
+      padding: 7px 10px;
+      font-weight: 700;
+    }
+
+    .danger-btn.icon-only {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+    }
+
     .danger-btn {
       background: var(--danger-soft);
       color: var(--danger);
-      padding: 7px 10px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(10, 18, 30, 0.45);
+    }
+
+    .modal-card {
+      width: min(420px, 100%);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .modal-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .confirm-delete {
+      width: auto;
+      min-width: 120px;
+      background: var(--danger);
+    }
+
+    .confirm-delete:hover { background: #912018; }
+
+    .edit-btn {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cancel-btn {
+      background: #f3f6fa;
+      color: var(--ink);
+      padding: 12px 16px;
       font-weight: 700;
     }
 
@@ -390,7 +730,7 @@
         </svg>
       </div>
       <h1>TLT Weighing</h1>
-      <p>Sign in to manage scales and users.</p>
+      <p>Sign in to manage scales.</p>
       <div class="field">
         <label for="loginUser">Username</label>
         <input id="loginUser" name="username" autocomplete="username" required>
@@ -401,7 +741,6 @@
       </div>
       <button id="signInBtn" class="primary-btn" type="submit">Sign in</button>
       <p id="loginError" class="form-error" role="alert"></p>
-      <p class="hint">First account: <strong>admin</strong> / <strong>admin123</strong></p>
     </form>
   </section>
 
@@ -419,9 +758,23 @@
         </div>
       </div>
       <nav class="nav">
-        <button class="nav-btn active" type="button" data-section="users">
-          <span aria-hidden="true">◉</span> User Control
-        </button>
+        <button class="nav-btn active" type="button" data-section="stamping" data-access="stamping">Scale Stamping</button>
+        <button class="nav-btn" type="button" data-section="model" data-access="model">Scale Model</button>
+        <div class="nav-group" id="scaleInfoGroup" data-access="scaleInfo">
+          <button id="scaleInfoToggle" class="nav-btn" type="button" aria-expanded="false">
+            Scale Info
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-sub">
+            <button class="nav-btn sub" type="button" data-section="jenisAlat">Jenis Alat</button>
+            <button class="nav-btn sub" type="button" data-section="jenama">Jenama / Buatan</button>
+            <button class="nav-btn sub" type="button" data-section="hadTerima">Had Terima</button>
+            <button class="nav-btn sub" type="button" data-section="senggatan">Senggatan</button>
+            <button class="nav-btn sub" type="button" data-section="keadaan">Keadaan Alat</button>
+          </div>
+        </div>
+        <button class="nav-btn" type="button" data-section="owner" data-access="owner">Owner / Pemilik</button>
+        <button class="nav-btn" type="button" data-section="users" data-access="users">User Control</button>
       </nav>
       <div class="sidebar-foot">
         <div class="who">Signed in as<strong id="currentUser">Admin</strong></div>
@@ -437,17 +790,18 @@
             <path d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
         </button>
-        <h2>User Control</h2>
+        <h2 id="pageTitle">Scale Stamping</h2>
       </header>
 
       <main class="content">
+        <div id="section-users" class="view hidden">
         <div class="page-intro">
           <h3>Users</h3>
-          <p>Add operators and supervisors who can use the weighing stations.</p>
+          <p>Add a user and choose which sections they can open.</p>
         </div>
 
         <section class="card">
-          <h4>Add user</h4>
+          <h4 id="userFormTitle">Add user</h4>
           <p id="userNotice" class="notice hidden"></p>
           <form id="userForm">
             <div class="grid">
@@ -462,17 +816,21 @@
               <div class="field">
                 <label for="password">Password</label>
                 <input id="password" type="password" required minlength="4">
+                <p id="passwordNote" class="field-note hidden">Leave blank to keep the current password.</p>
               </div>
-              <div class="field">
-                <label for="role">Role</label>
-                <select id="role">
-                  <option>Operator</option>
-                  <option>Supervisor</option>
-                  <option>Administrator</option>
-                </select>
+              <div class="field span-2">
+                <label id="accessLabel">Access</label>
+                <div class="access-list" role="group" aria-labelledby="accessLabel">
+                  <label><input type="checkbox" data-access-key="stamping"> Scale Stamping</label>
+                  <label><input type="checkbox" data-access-key="model"> Scale Model</label>
+                  <label><input type="checkbox" data-access-key="scaleInfo"> Scale Info</label>
+                  <label><input type="checkbox" data-access-key="owner"> Owner / Pemilik</label>
+                  <label><input type="checkbox" data-access-key="users"> User Control</label>
+                </div>
               </div>
-              <div class="span-2">
-                <button class="primary-btn inline-btn" type="submit">Add user</button>
+              <div class="span-2 form-actions">
+                <button id="userSubmit" class="primary-btn inline-btn" type="submit">Add user</button>
+                <button id="cancelEdit" class="cancel-btn hidden" type="button">Cancel</button>
               </div>
             </div>
             <p id="userError" class="form-error" role="alert"></p>
@@ -480,14 +838,17 @@
         </section>
 
         <section class="card">
-          <h4>User list</h4>
+          <div class="list-head">
+            <h4>User list</h4>
+            <input id="users-search" type="search" placeholder="Search" aria-label="Search users">
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Username</th>
-                  <th>Role</th>
+                  <th><button class="sort-btn" type="button" data-list="users" data-sort="name">Name <span class="mark"></span></button></th>
+                  <th><button class="sort-btn" type="button" data-list="users" data-sort="username">Username <span class="mark"></span></button></th>
+                  <th><button class="sort-btn" type="button" data-list="users" data-sort="accessLabel">Access <span class="mark"></span></button></th>
                   <th></th>
                 </tr>
               </thead>
@@ -495,15 +856,288 @@
             </table>
           </div>
           <p id="emptyUsers" class="empty hidden">No users yet.</p>
+          <div class="pager">
+            <label class="page-size">
+              <select id="users-size" data-page-size="users" aria-label="Rows per page">
+                <option value="10">10</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="all">ALL</option>
+              </select>
+              per page
+            </label>
+            <div class="pager-nav">
+              <button id="users-prev" type="button">Previous</button>
+              <span id="users-pageinfo"></span>
+              <button id="users-next" type="button">Next</button>
+            </div>
+          </div>
         </section>
+        </div>
+
+        <div id="section-stamping" class="view">
+          <div class="page-intro">
+            <h3>Scale Stamping</h3>
+            <p>Add a stamping record. Key in a registered model and Had Terima to fill Jenis Alat, Senggatan, and Jenama.</p>
+          </div>
+          <section class="card add-card collapsed" id="stamp-add">
+            <button id="stamp-addToggle" class="add-toggle" type="button" aria-expanded="false" aria-controls="stamp-addBody">
+              <span id="stamp-formTitle">Add</span>
+              <span class="add-chevron" aria-hidden="true">▾</span>
+            </button>
+            <p id="stamp-notice" class="notice hidden"></p>
+            <div class="add-body" id="stamp-addBody">
+            <form id="stampForm">
+              <div class="grid">
+                <div class="field">
+                  <label for="stamp-tarikh">Tarikh Penyerahan Alat</label>
+                  <input id="stamp-tarikh" inputmode="numeric" placeholder="DD/MM/YYYY" required>
+                </div>
+                <div class="field">
+                  <label for="stamp-model">Model</label>
+                  <input id="stamp-model" list="stamp-model-list" autocomplete="off" required>
+                  <datalist id="stamp-model-list"></datalist>
+                </div>
+                <div class="field">
+                  <label for="stamp-had">Had Terima</label>
+                  <select id="stamp-had" required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stamp-jenis">Jenis Alat</label>
+                  <select id="stamp-jenis" required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stamp-senggatan">Senggatan</label>
+                  <select id="stamp-senggatan" required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stamp-jenama">Jenama</label>
+                  <select id="stamp-jenama" required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stamp-buatan">Buatan</label>
+                  <input id="stamp-buatan" disabled aria-readonly="true">
+                </div>
+                <div class="field">
+                  <label for="stamp-siri">No. Siri Alat</label>
+                  <input id="stamp-siri" placeholder="Leave empty for N/A">
+                </div>
+                <div class="field">
+                  <label for="stamp-owner">Nama Pemilik</label>
+                  <select id="stamp-owner" data-allow-new required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="stamp-alamat">Alamat Pemilik</label>
+                  <textarea id="stamp-alamat" rows="2" disabled aria-readonly="true"></textarea>
+                </div>
+                <div class="field">
+                  <label for="stamp-keadaan">Keadaan Alat</label>
+                  <select id="stamp-keadaan" required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stamp-stiker">Kod Stiker</label>
+                  <input id="stamp-stiker">
+                </div>
+                <div class="field">
+                  <label for="stamp-pelekat">No. Pelekat Keselamatan</label>
+                  <input id="stamp-pelekat">
+                </div>
+                <div class="field">
+                  <label for="stamp-daftar">No. Daftar</label>
+                  <input id="stamp-daftar">
+                </div>
+                <div class="field">
+                  <label for="stamp-fi">FI (RM)</label>
+                  <input id="stamp-fi" inputmode="decimal">
+                </div>
+                <div class="span-2 form-actions">
+                  <button id="stampSubmit" class="primary-btn inline-btn" type="submit">Add</button>
+                  <button id="stampCancel" class="cancel-btn hidden" type="button">Cancel</button>
+                </div>
+              </div>
+              <p id="stamp-error" class="form-error" role="alert"></p>
+            </form>
+            </div>
+          </section>
+          <section class="card">
+            <div class="list-head">
+              <h4>List</h4>
+              <input id="stamp-search" type="search" placeholder="Search" aria-label="Search stamping records">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="check-col"></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="status">Status <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="tarikhKey">Tarikh <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="model">Model <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="jenisAlat">Jenis Alat <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="hadTerima">Had Terima <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="senggatan">Senggatan <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="jenama">Jenama <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="buatan">Buatan <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="noSiri">No. Siri <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="ownerName">Pemilik <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="ownerAlamat">Alamat <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="keadaan">Keadaan <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="kodStiker">Kod Stiker <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="noPelekat">No. Pelekat <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="noDaftar">No. Daftar <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="fi">FI (RM) <span class="mark"></span></button></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="stamp-table"></tbody>
+              </table>
+            </div>
+            <p id="stamp-empty" class="empty">Nothing added yet.</p>
+            <div class="pager">
+              <label class="page-size">
+                <select id="stamp-size" data-page-size="stamp" aria-label="Rows per page">
+                  <option value="10">10</option>
+                  <option value="50" selected>50</option>
+                  <option value="100">100</option>
+                  <option value="all">ALL</option>
+                </select>
+                per page
+              </label>
+              <div class="pager-nav">
+                <button id="stamp-prev" type="button">Previous</button>
+                <span id="stamp-pageinfo"></span>
+                <button id="stamp-next" type="button">Next</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="section-model" class="view hidden">
+          <div class="page-intro">
+            <h3>Scale Model</h3>
+            <p>Key in the model and choose Jenama. Buatan is filled in from that Jenama. Then choose Jenis Alat, Had Terima, and Senggatan.</p>
+          </div>
+          <section class="card add-card collapsed" id="model-add">
+            <button id="model-addToggle" class="add-toggle" type="button" aria-expanded="false" aria-controls="model-addBody">
+              <span id="model-formTitle">Add</span>
+              <span class="add-chevron" aria-hidden="true">▾</span>
+            </button>
+            <p id="model-notice" class="notice hidden"></p>
+            <div class="add-body" id="model-addBody">
+            <form id="modelForm">
+              <div class="grid">
+                <div class="field span-2">
+                  <label for="model-name">Model</label>
+                  <input id="model-name" required>
+                </div>
+                <div class="field">
+                  <label for="model-jenama">Jenama</label>
+                  <select id="model-jenama" required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="model-buatan">Buatan</label>
+                  <input id="model-buatan" disabled aria-readonly="true">
+                </div>
+                <div class="field">
+                  <label for="model-jenis">Jenis Alat</label>
+                  <select id="model-jenis" required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="model-had">Had Terima</label>
+                  <select id="model-had" required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="model-senggatan">Senggatan</label>
+                  <select id="model-senggatan" required>
+                    <option value="">Choose</option>
+                  </select>
+                </div>
+                <div class="span-2 form-actions">
+                  <button id="modelSubmit" class="primary-btn inline-btn" type="submit">Add</button>
+                  <button id="modelCancel" class="cancel-btn hidden" type="button">Cancel</button>
+                </div>
+              </div>
+              <p id="model-error" class="form-error" role="alert"></p>
+            </form>
+            </div>
+          </section>
+          <section class="card">
+            <div class="list-head">
+              <h4>List</h4>
+              <input id="model-search" type="search" placeholder="Search" aria-label="Search scale models">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><button class="sort-btn" type="button" data-list="model" data-sort="model">Model <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="model" data-sort="jenama">Jenama <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="model" data-sort="buatan">Buatan <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="model" data-sort="jenisAlat">Jenis Alat <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="model" data-sort="hadTerima">Had Terima <span class="mark"></span></button></th>
+                    <th><button class="sort-btn" type="button" data-list="model" data-sort="senggatan">Senggatan <span class="mark"></span></button></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="model-table"></tbody>
+              </table>
+            </div>
+            <p id="model-empty" class="empty">Nothing added yet.</p>
+            <div class="pager">
+              <label class="page-size">
+                <select id="model-size" data-page-size="model" aria-label="Rows per page">
+                  <option value="10">10</option>
+                  <option value="50" selected>50</option>
+                  <option value="100">100</option>
+                  <option value="all">ALL</option>
+                </select>
+                per page
+              </label>
+              <div class="pager-nav">
+                <button id="model-prev" type="button">Previous</button>
+                <span id="model-pageinfo"></span>
+                <button id="model-next" type="button">Next</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="catalogRoot"></div>
       </main>
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import { getDatabase, ref, onValue, get, set, remove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <h3 id="confirmTitle">Confirm delete</h3>
+      <p id="confirmText">Remove this record?</p>
+      <div class="form-actions">
+        <button id="confirmCancel" class="cancel-btn" type="button">Cancel</button>
+        <button id="confirmDelete" class="primary-btn confirm-delete" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
 
+  <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-database-compat.js"></script>
+  <script>
     const firebaseConfig = {
       apiKey: "AIzaSyASUi1_Z17Oa629AkgKHyWlDkasP5Gx-Ts",
       authDomain: "tltweighing.firebaseapp.com",
@@ -514,9 +1148,9 @@
       appId: "1:1030355526686:web:1c7995a213a9d2d44f3a0f"
     };
 
-    const appFirebase = initializeApp(firebaseConfig);
-    const db = getDatabase(appFirebase);
-    const usersRef = ref(db, "users");
+    const appFirebase = firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const usersRef = db.ref("users");
 
     const SESSION_KEY = "tlt-session";
     const PHONE_QUERY = window.matchMedia("(max-width: 768px)");
@@ -530,6 +1164,7 @@
 
     let users = [];
     let databaseReady = false;
+    let editingId = null;
 
     function setSidebar(open) {
       sidebar.classList.toggle("open", open);
@@ -562,28 +1197,151 @@
       return "Could not reach the weighing database. Check the connection and try again.";
     }
 
+    const listState = {};
+
+    function stateFor(id, sortKey) {
+      if (!listState[id]) listState[id] = { query: "", sortKey, sortDir: "asc", page: 1, pageSize: "50" };
+      return listState[id];
+    }
+
+    function prepareRows(rows, state, keys) {
+      const query = state.query.trim().toLowerCase();
+      const filtered = query
+        ? rows.filter((row) => keys.some((key) => String(row[key] ?? "").toLowerCase().includes(query)))
+        : rows.slice();
+      filtered.sort((a, b) => {
+        const cmp = String(a[state.sortKey] ?? "").localeCompare(String(b[state.sortKey] ?? ""), undefined, { numeric: true, sensitivity: "base" });
+        return state.sortDir === "desc" ? -cmp : cmp;
+      });
+      const size = state.pageSize === "all" ? Math.max(filtered.length, 1) : Number(state.pageSize);
+      const pages = Math.max(1, Math.ceil(filtered.length / size));
+      if (state.page > pages) state.page = pages;
+      if (state.page < 1) state.page = 1;
+      const start = (state.page - 1) * size;
+      const count = state.pageSize === "all" ? filtered.length : size;
+      return { rows: filtered.slice(start, start + count), total: filtered.length, source: rows.length, start };
+    }
+
+    function paintListChrome(id, state, view) {
+      document.querySelectorAll(`.sort-btn[data-list="${id}"]`).forEach((button) => {
+        const active = button.dataset.sort === state.sortKey;
+        button.classList.toggle("active", active);
+        const mark = button.querySelector(".mark");
+        if (mark) mark.textContent = active ? (state.sortDir === "asc" ? "▲" : "▼") : "";
+      });
+      const from = view.total === 0 ? 0 : view.start + 1;
+      const to = view.start + view.rows.length;
+      document.getElementById(`${id}-pageinfo`).textContent = `Showing ${from}–${to} of ${view.total}`;
+      const sizeSelect = document.querySelector(`[data-page-size="${id}"]`);
+      if (sizeSelect && sizeSelect.value !== String(state.pageSize)) sizeSelect.value = String(state.pageSize);
+      document.getElementById(`${id}-prev`).disabled = view.start === 0;
+      document.getElementById(`${id}-next`).disabled = view.start + view.rows.length >= view.total;
+    }
+
+    const ACCESS_OPTIONS = [
+      { key: "stamping", label: "Scale Stamping", sections: ["stamping"] },
+      { key: "model", label: "Scale Model", sections: ["model"] },
+      { key: "scaleInfo", label: "Scale Info", sections: ["jenisAlat", "jenama", "hadTerima", "senggatan", "keadaan"] },
+      { key: "owner", label: "Owner / Pemilik", sections: ["owner"] },
+      { key: "users", label: "User Control", sections: ["users"] }
+    ];
+
+    function fullAccess() {
+      return { stamping: true, model: true, scaleInfo: true, owner: true, users: true };
+    }
+
+    function userAccess(user) {
+      if (!user || user.id === "admin" || !user.access) return fullAccess();
+      const access = {};
+      ACCESS_OPTIONS.forEach((item) => { access[item.key] = !!user.access[item.key]; });
+      return access;
+    }
+
+    function sectionAllowed(section, user) {
+      const access = userAccess(user);
+      const item = ACCESS_OPTIONS.find((option) => option.sections.includes(section));
+      return item ? access[item.key] : false;
+    }
+
+    function signedInUser() {
+      return users.find((user) => user.id === localStorage.getItem(SESSION_KEY));
+    }
+
+    function firstAllowedSection(user) {
+      const order = ["stamping", "model", "jenisAlat", "owner", "users"];
+      return order.find((section) => sectionAllowed(section, user)) || "";
+    }
+
+    function accessLabel(user) {
+      const access = userAccess(user);
+      return ACCESS_OPTIONS.filter((item) => access[item.key]).map((item) => item.label).join(", ");
+    }
+
+    function readAccessChecks() {
+      const access = {};
+      document.querySelectorAll("[data-access-key]").forEach((box) => {
+        access[box.dataset.accessKey] = box.checked;
+      });
+      return access;
+    }
+
+    function setAccessChecks(access, locked) {
+      document.querySelectorAll("[data-access-key]").forEach((box) => {
+        box.checked = !!access[box.dataset.accessKey];
+        box.disabled = locked;
+      });
+    }
+
+    function applyNavAccess() {
+      const user = signedInUser();
+      const access = userAccess(user);
+      document.querySelectorAll("[data-access]").forEach((item) => {
+        item.classList.toggle("hidden", !access[item.dataset.access]);
+      });
+      const current = document.querySelector(".nav-btn.active[data-section]")?.dataset.section;
+      if (!app.classList.contains("hidden") && current && !sectionAllowed(current, user)) {
+        const next = firstAllowedSection(user);
+        if (next) showSection(next);
+      }
+    }
+
     function renderUsers() {
+      const state = stateFor("users", "name");
+      users.forEach((user) => { user.accessLabel = accessLabel(user); });
+      const view = prepareRows(users, state, ["name", "username", "accessLabel"]);
       const body = document.getElementById("userTable");
       const empty = document.getElementById("emptyUsers");
       body.innerHTML = "";
-      empty.classList.toggle("hidden", users.length > 0);
-      users.forEach((user) => {
+      empty.textContent = view.source === 0 ? "No users yet." : "No matching records.";
+      empty.classList.toggle("hidden", view.total > 0);
+      paintListChrome("users", state, view);
+      view.rows.forEach((user) => {
         const row = document.createElement("tr");
+        const tags = ACCESS_OPTIONS
+          .filter((item) => userAccess(user)[item.key])
+          .map((item) => `<span class="access-tag">${escapeHtml(item.label)}</span>`)
+          .join("");
         row.innerHTML = `
           <td>${escapeHtml(user.name)}</td>
           <td>${escapeHtml(user.username)}</td>
-          <td><span class="role">${escapeHtml(user.role)}</span></td>
+          <td><div class="access-tags">${tags}</div></td>
           <td></td>
         `;
         const cell = row.lastElementChild;
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+        const editBtn = document.createElement("button");
+        editBtn.className = "edit-btn";
+        editBtn.type = "button";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => startEdit(user));
+        actions.appendChild(editBtn);
         if (user.id !== "admin") {
-          const button = document.createElement("button");
-          button.className = "danger-btn";
-          button.type = "button";
-          button.textContent = "Remove";
+          const button = trashButton("Remove user");
           button.addEventListener("click", () => removeUser(user.id));
-          cell.appendChild(button);
+          actions.appendChild(button);
         }
+        cell.appendChild(actions);
         body.appendChild(row);
       });
     }
@@ -603,6 +1361,8 @@
       app.classList.remove("hidden");
       applyDefaultSidebar();
       renderUsers();
+      applyNavAccess();
+      showSection(firstAllowedSection(user) || "stamping");
     }
 
     function showLogin() {
@@ -611,10 +1371,90 @@
       document.getElementById("loginForm").reset();
     }
 
+    function startEdit(user) {
+      editingId = user.id;
+      document.getElementById("userFormTitle").textContent = "Edit user";
+      document.getElementById("userSubmit").textContent = "Save changes";
+      document.getElementById("cancelEdit").classList.remove("hidden");
+      document.getElementById("fullName").value = user.name;
+      const username = document.getElementById("username");
+      username.value = user.username;
+      username.readOnly = true;
+      const password = document.getElementById("password");
+      password.value = "";
+      password.required = false;
+      password.removeAttribute("minlength");
+      document.getElementById("passwordNote").classList.remove("hidden");
+      setAccessChecks(userAccess(user), user.id === "admin");
+      document.getElementById("userError").textContent = "";
+      document.getElementById("userNotice").classList.add("hidden");
+      document.getElementById("fullName").focus();
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      document.getElementById("userForm").reset();
+      document.getElementById("userFormTitle").textContent = "Add user";
+      document.getElementById("userSubmit").textContent = "Add user";
+      document.getElementById("cancelEdit").classList.add("hidden");
+      const username = document.getElementById("username");
+      username.readOnly = false;
+      const password = document.getElementById("password");
+      password.required = true;
+      password.minLength = 4;
+      document.getElementById("passwordNote").classList.add("hidden");
+      setAccessChecks({}, false);
+    }
+
+    const TRASH_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M8 7l1 13h6l1-13"/></svg>`;
+
+    function trashButton(label) {
+      const button = document.createElement("button");
+      button.className = "danger-btn icon-only";
+      button.type = "button";
+      button.setAttribute("aria-label", label);
+      button.innerHTML = TRASH_ICON;
+      return button;
+    }
+
+    function confirmDelete(message) {
+      const modal = document.getElementById("confirmModal");
+      const ok = document.getElementById("confirmDelete");
+      const cancel = document.getElementById("confirmCancel");
+      document.getElementById("confirmText").textContent = message;
+      modal.classList.remove("hidden");
+      cancel.focus();
+      return new Promise((resolve) => {
+        function finish(value) {
+          modal.classList.add("hidden");
+          ok.removeEventListener("click", onOk);
+          cancel.removeEventListener("click", onCancel);
+          modal.removeEventListener("click", onBackdrop);
+          document.removeEventListener("keydown", onKey);
+          resolve(value);
+        }
+        function onOk() { finish(true); }
+        function onCancel() { finish(false); }
+        function onBackdrop(event) {
+          if (event.target === modal) finish(false);
+        }
+        function onKey(event) {
+          if (event.key === "Escape") finish(false);
+        }
+        ok.addEventListener("click", onOk);
+        cancel.addEventListener("click", onCancel);
+        modal.addEventListener("click", onBackdrop);
+        document.addEventListener("keydown", onKey);
+      });
+    }
+
     async function removeUser(id) {
+      const user = users.find((item) => item.id === id);
+      const confirmed = await confirmDelete(`Remove ${user ? user.name : "this user"}?`);
+      if (!confirmed) return;
       const error = document.getElementById("userError");
       try {
-        await remove(ref(db, `users/${id}`));
+        await db.ref(`users/${id}`).remove();
         error.textContent = "";
       } catch (err) {
         error.textContent = databaseMessage(err);
@@ -633,7 +1473,7 @@
       signInBtn.disabled = true;
       signInBtn.textContent = "Signing in...";
       try {
-        const snap = await get(ref(db, `users/${username}`));
+        const snap = await db.ref(`users/${username}`).once("value");
         const record = snap.val();
         const passwordHash = await hashPassword(password);
         if (!record || record.passwordHash !== passwordHash) {
@@ -656,31 +1496,55 @@
       const name = document.getElementById("fullName").value.trim();
       const username = userKey(document.getElementById("username").value);
       const password = document.getElementById("password").value;
-      const role = document.getElementById("role").value;
+      const access = editingId === "admin" ? fullAccess() : readAccessChecks();
       const error = document.getElementById("userError");
       const notice = document.getElementById("userNotice");
-      const submitBtn = event.target.querySelector("button[type=submit]");
-      if (!isValidUsername(username)) {
+      const submitBtn = document.getElementById("userSubmit");
+      if (!editingId && !isValidUsername(username)) {
         notice.classList.add("hidden");
         error.textContent = "Username must be 2–32 letters, numbers, _ or -.";
         return;
       }
-      if (users.some((user) => user.id === username)) {
+      if (!editingId && users.some((user) => user.id === username)) {
         notice.classList.add("hidden");
         error.textContent = "That username is already in use.";
         return;
       }
+      if (editingId && password && password.length < 4) {
+        notice.classList.add("hidden");
+        error.textContent = "Password must be at least 4 characters.";
+        return;
+      }
+      if (!Object.values(access).some(Boolean)) {
+        notice.classList.add("hidden");
+        error.textContent = "Choose at least one section.";
+        return;
+      }
       submitBtn.disabled = true;
       try {
-        await set(ref(db, `users/${username}`), {
-          name,
-          username,
-          passwordHash: await hashPassword(password),
-          role
-        });
-        event.target.reset();
+        if (editingId) {
+          const existing = users.find((user) => user.id === editingId);
+          await db.ref(`users/${editingId}`).update({
+            name,
+            username: editingId,
+            passwordHash: password ? await hashPassword(password) : existing.passwordHash,
+            access,
+            role: null
+          });
+          cancelEdit();
+          notice.textContent = `${name} was updated.`;
+        } else {
+          await db.ref(`users/${username}`).set({
+            name,
+            username,
+            passwordHash: await hashPassword(password),
+            access
+          });
+          event.target.reset();
+          document.querySelectorAll("[data-access-key]").forEach((box) => { box.checked = false; });
+          notice.textContent = `${name} was added.`;
+        }
         error.textContent = "";
-        notice.textContent = `${name} was added as ${role}.`;
         notice.classList.remove("hidden");
       } catch (err) {
         notice.classList.add("hidden");
@@ -688,6 +1552,12 @@
       } finally {
         submitBtn.disabled = false;
       }
+    });
+
+    document.getElementById("cancelEdit").addEventListener("click", () => {
+      document.getElementById("userNotice").classList.add("hidden");
+      document.getElementById("userError").textContent = "";
+      cancelEdit();
     });
 
     document.getElementById("menuBtn").addEventListener("click", () => {
@@ -705,18 +1575,1289 @@
 
     PHONE_QUERY.addEventListener("change", applyDefaultSidebar);
 
+    const pageTitles = {
+      users: "User Control",
+      stamping: "Scale Stamping",
+      model: "Scale Model",
+      jenisAlat: "Jenis Alat",
+      jenama: "Jenama / Buatan",
+      hadTerima: "Had Terima",
+      senggatan: "Senggatan",
+      keadaan: "Keadaan Alat",
+      owner: "Owner / Pemilik"
+    };
+
+    const catalogs = [
+      {
+        id: "jenisAlat",
+        path: "scaleInfo/jenisAlat",
+        title: "Jenis Alat",
+        intro: "Add the type of weighing instrument.",
+        fields: [{ key: "text", label: "Jenis Alat" }]
+      },
+      {
+        id: "jenama",
+        path: "scaleInfo/jenamaBuatan",
+        title: "Jenama / Buatan",
+        intro: "Add a brand and where it was made.",
+        fields: [
+          { key: "jenama", label: "Jenama" },
+          { key: "buatan", label: "Buatan" }
+        ]
+      },
+      {
+        id: "hadTerima",
+        path: "scaleInfo/hadTerima",
+        title: "Had Terima",
+        intro: "Add an acceptance limit.",
+        fields: [{ key: "text", label: "Had Terima" }]
+      },
+      {
+        id: "senggatan",
+        path: "scaleInfo/senggatan",
+        title: "Senggatan",
+        intro: "Add a scale division.",
+        fields: [{ key: "text", label: "Senggatan" }]
+      },
+      {
+        id: "keadaan",
+        path: "scaleInfo/keadaanAlat",
+        title: "Keadaan Alat",
+        intro: "Add an instrument condition.",
+        fields: [{ key: "text", label: "Keadaan Alat" }]
+      },
+      {
+        id: "owner",
+        path: "owners",
+        title: "Owner / Pemilik",
+        intro: "Add the owner name and address.",
+        fields: [
+          { key: "name", label: "Name" },
+          { key: "alamat", label: "Alamat Pemilik", area: true }
+        ]
+      }
+    ];
+
+    const catalogData = {};
+    const catalogEditId = {};
+
+    function recordsFromSnap(snap) {
+      const value = snap.val();
+      if (!value || typeof value !== "object") return [];
+      return Object.keys(value).map((id) => ({ id, ...value[id] }));
+    }
+
+    function buildCatalogs() {
+      const root = document.getElementById("catalogRoot");
+      catalogs.forEach((catalog) => {
+        catalogData[catalog.id] = [];
+        const view = document.createElement("div");
+        view.id = `section-${catalog.id}`;
+        view.className = "view hidden";
+        const fields = catalog.fields.map((field) => {
+          const wide = catalog.fields.length === 1 || field.area;
+          const control = field.area
+            ? `<textarea id="${catalog.id}-${field.key}" rows="3" required></textarea>`
+            : `<input id="${catalog.id}-${field.key}" required>`;
+          return `<div class="field${wide ? " span-2" : ""}"><label for="${catalog.id}-${field.key}">${field.label}</label>${control}</div>`;
+        }).join("");
+        const headers = catalog.fields.map((field) => `<th><button class="sort-btn" type="button" data-list="${catalog.id}" data-sort="${field.key}">${field.label} <span class="mark"></span></button></th>`).join("");
+        view.innerHTML = `
+          <div class="page-intro">
+            <h3>${catalog.title}</h3>
+            <p>${catalog.intro}</p>
+          </div>
+          <section class="card add-card collapsed" id="${catalog.id}-add">
+            <button class="add-toggle" type="button" data-add-toggle="${catalog.id}" aria-expanded="false" aria-controls="${catalog.id}-addBody">
+              <span id="${catalog.id}-formTitle">Add</span>
+              <span class="add-chevron" aria-hidden="true">▾</span>
+            </button>
+            <p id="${catalog.id}-notice" class="notice hidden"></p>
+            <div class="add-body" id="${catalog.id}-addBody">
+            <form data-catalog="${catalog.id}">
+              <div class="grid">
+                ${fields}
+                <div class="span-2 form-actions">
+                  <button class="primary-btn inline-btn" type="submit">Add</button>
+                  <button class="cancel-btn hidden" type="button" data-cancel="${catalog.id}">Cancel</button>
+                </div>
+              </div>
+              <p id="${catalog.id}-error" class="form-error" role="alert"></p>
+            </form>
+            </div>
+          </section>
+          <section class="card">
+            <div class="list-head">
+              <h4>List</h4>
+              <input id="${catalog.id}-search" type="search" placeholder="Search" aria-label="Search ${catalog.title}" data-list-search="${catalog.id}">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>${headers}<th></th></tr></thead>
+                <tbody id="${catalog.id}-table"></tbody>
+              </table>
+            </div>
+            <p id="${catalog.id}-empty" class="empty">Nothing added yet.</p>
+            <div class="pager">
+              <label class="page-size">
+                <select data-page-size="${catalog.id}" aria-label="Rows per page">
+                  <option value="10">10</option>
+                  <option value="50" selected>50</option>
+                  <option value="100">100</option>
+                  <option value="all">ALL</option>
+                </select>
+                per page
+              </label>
+              <div class="pager-nav">
+                <button id="${catalog.id}-prev" type="button" data-list="${catalog.id}" data-page="prev">Previous</button>
+                <span id="${catalog.id}-pageinfo"></span>
+                <button id="${catalog.id}-next" type="button" data-list="${catalog.id}" data-page="next">Next</button>
+              </div>
+            </div>
+          </section>
+        `;
+        root.appendChild(view);
+      });
+
+      root.addEventListener("click", (event) => {
+        const toggle = event.target.closest("[data-add-toggle]");
+        if (toggle) {
+          const catalog = catalogs.find((item) => item.id === toggle.dataset.addToggle);
+          if (!catalog) return;
+          const card = document.getElementById(`${catalog.id}-add`);
+          if (!card.classList.contains("collapsed")) {
+            clearCatalogEdit(catalog);
+            document.getElementById(`${catalog.id}-notice`).classList.add("hidden");
+            document.getElementById(`${catalog.id}-error`).textContent = "";
+            return;
+          }
+          setAddOpen(card, true);
+          document.getElementById(`${catalog.id}-${catalog.fields[0].key}`).focus();
+          return;
+        }
+        const cancel = event.target.closest("[data-cancel]");
+        if (!cancel) return;
+        const catalog = catalogs.find((item) => item.id === cancel.dataset.cancel);
+        if (!catalog) return;
+        clearCatalogEdit(catalog);
+        document.getElementById(`${catalog.id}-notice`).classList.add("hidden");
+        document.getElementById(`${catalog.id}-error`).textContent = "";
+      });
+
+      root.addEventListener("submit", async (event) => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement) || !form.dataset.catalog) return;
+        event.preventDefault();
+        const catalog = catalogs.find((item) => item.id === form.dataset.catalog);
+        const record = {};
+        catalog.fields.forEach((field) => {
+          record[field.key] = document.getElementById(`${catalog.id}-${field.key}`).value.trim();
+        });
+        const error = document.getElementById(`${catalog.id}-error`);
+        const notice = document.getElementById(`${catalog.id}-notice`);
+        const submitBtn = form.querySelector("button[type=submit]");
+        submitBtn.disabled = true;
+        try {
+          if (catalogEditId[catalog.id]) {
+            await db.ref(`${catalog.path}/${catalogEditId[catalog.id]}`).update(record);
+            clearCatalogEdit(catalog);
+            notice.textContent = "Updated.";
+          } else {
+            await db.ref(catalog.path).push(record);
+            form.reset();
+            setAddOpen(document.getElementById(`${catalog.id}-add`), false);
+            notice.textContent = "Saved.";
+          }
+          error.textContent = "";
+          notice.classList.remove("hidden");
+        } catch (err) {
+          notice.classList.add("hidden");
+          error.textContent = databaseMessage(err);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    }
+
+    function renderCatalog(catalog) {
+      const state = stateFor(catalog.id, catalog.fields[0].key);
+      const keys = catalog.fields.map((field) => field.key);
+      const view = prepareRows(catalogData[catalog.id] || [], state, keys);
+      const body = document.getElementById(`${catalog.id}-table`);
+      const empty = document.getElementById(`${catalog.id}-empty`);
+      body.innerHTML = "";
+      empty.textContent = view.source === 0 ? "Nothing added yet." : "No matching records.";
+      empty.classList.toggle("hidden", view.total > 0);
+      paintListChrome(catalog.id, state, view);
+      view.rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        catalog.fields.forEach((field) => {
+          const cell = document.createElement("td");
+          if (field.area) cell.className = "wrap";
+          cell.textContent = row[field.key] || "";
+          tr.appendChild(cell);
+        });
+        const action = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+        const editBtn = document.createElement("button");
+        editBtn.className = "edit-btn";
+        editBtn.type = "button";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => startCatalogEdit(catalog, row));
+        actions.appendChild(editBtn);
+        const button = trashButton("Remove");
+        button.addEventListener("click", () => removeCatalogRow(catalog, row));
+        actions.appendChild(button);
+        action.appendChild(actions);
+        tr.appendChild(action);
+        body.appendChild(tr);
+      });
+    }
+
+    function startCatalogEdit(catalog, row) {
+      catalogEditId[catalog.id] = row.id;
+      document.getElementById(`${catalog.id}-formTitle`).textContent = "Edit";
+      document.querySelector(`#section-${catalog.id} button[type=submit]`).textContent = "Save changes";
+      document.querySelector(`[data-cancel="${catalog.id}"]`).classList.remove("hidden");
+      catalog.fields.forEach((field) => {
+        document.getElementById(`${catalog.id}-${field.key}`).value = row[field.key] || "";
+      });
+      document.getElementById(`${catalog.id}-error`).textContent = "";
+      document.getElementById(`${catalog.id}-notice`).classList.add("hidden");
+      setAddOpen(document.getElementById(`${catalog.id}-add`), true);
+      document.getElementById(`${catalog.id}-${catalog.fields[0].key}`).focus();
+    }
+
+    function setAddOpen(card, open) {
+      if (!card) return;
+      card.classList.toggle("collapsed", !open);
+      const toggle = card.querySelector(".add-toggle");
+      if (toggle) toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    function clearCatalogEdit(catalog) {
+      catalogEditId[catalog.id] = null;
+      const form = document.querySelector(`#section-${catalog.id} form`);
+      if (form) form.reset();
+      const title = document.getElementById(`${catalog.id}-formTitle`);
+      if (title) title.textContent = "Add";
+      const submit = document.querySelector(`#section-${catalog.id} button[type=submit]`);
+      if (submit) submit.textContent = "Add";
+      document.querySelector(`[data-cancel="${catalog.id}"]`)?.classList.add("hidden");
+      setAddOpen(document.getElementById(`${catalog.id}-add`), false);
+    }
+
+    async function removeCatalogRow(catalog, row) {
+      const label = row[catalog.fields[0].key] || "this record";
+      const confirmed = await confirmDelete(`Remove ${label}?`);
+      if (!confirmed) return;
+      try {
+        if (catalogEditId[catalog.id] === row.id) clearCatalogEdit(catalog);
+        await db.ref(`${catalog.path}/${row.id}`).remove();
+      } catch (err) {
+        document.getElementById(`${catalog.id}-error`).textContent = databaseMessage(err);
+      }
+    }
+
+    const modelsRef = db.ref("scaleModels");
+    let models = [];
+    let modelEditId = null;
+
+    function catalogRows(id, key) {
+      return (catalogData[id] || []).slice().sort((a, b) => String(a[key] ?? "").localeCompare(String(b[key] ?? ""), undefined, { numeric: true, sensitivity: "base" }));
+    }
+
+    function jenisSkipsSenggatan(text) {
+      const value = String(text || "").trim().toUpperCase();
+      return value === "SLL" || value === "SSL";
+    }
+
+    function fillSelect(select, rows, labelKey, selectedId, fallback) {
+      const options = [`<option value="">Choose</option>`];
+      const seen = new Set();
+      if (fallback && fallback.id && !rows.some((row) => row.id === fallback.id)) {
+        options.push(`<option value="${escapeHtml(fallback.id)}">${escapeHtml(fallback.label || "")}</option>`);
+        seen.add(fallback.id);
+      }
+      rows.forEach((row) => {
+        if (seen.has(row.id)) return;
+        seen.add(row.id);
+        options.push(`<option value="${escapeHtml(row.id)}">${escapeHtml(row[labelKey] || "")}</option>`);
+      });
+      select.innerHTML = options.join("");
+      select.value = [...select.options].some((option) => option.value === selectedId) ? selectedId : "";
+    }
+
+    function bindChooseCombos() {
+      const valueProp = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+      document.querySelectorAll("select").forEach((select) => {
+        if (select.dataset.pageSize || select.dataset.comboBound) return;
+        if (![...select.options].some((option) => option.value === "" && option.textContent === "Choose")) return;
+        select.dataset.comboBound = "1";
+        const wrap = document.createElement("div");
+        wrap.className = "combo";
+        select.parentNode.insertBefore(wrap, select);
+        wrap.appendChild(select);
+        select.classList.add("combo-native");
+        select.tabIndex = -1;
+        select.setAttribute("aria-hidden", "true");
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "combo-input";
+        input.placeholder = "Type to search";
+        input.autocomplete = "off";
+        input.setAttribute("aria-autocomplete", "list");
+        const labelledBy = select.id ? document.querySelector(`label[for="${select.id}"]`) : null;
+        if (labelledBy) input.setAttribute("aria-label", labelledBy.textContent.trim());
+        const wasRequired = select.required;
+        select.required = false;
+        input.required = wasRequired;
+        const list = document.createElement("div");
+        list.className = "combo-list hidden";
+        wrap.insertBefore(input, select);
+        wrap.appendChild(list);
+        let active = -1;
+
+        function choices() {
+          return [...select.options].filter((option) => option.value);
+        }
+
+        function labelFor(value) {
+          if (!value) return "";
+          const option = [...select.options].find((item) => item.value === value);
+          return option ? option.textContent : "";
+        }
+
+        function syncFromSelect() {
+          input.value = labelFor(select.value);
+          input.disabled = select.disabled;
+          input.required = wasRequired && !select.disabled;
+        }
+
+        function paint(filter) {
+          const query = filter.trim().toLowerCase();
+          const rows = choices().filter((option) => option.textContent.toLowerCase().includes(query));
+          list.innerHTML = "";
+          active = -1;
+          if (!rows.length) {
+            const empty = document.createElement("div");
+            empty.className = "combo-empty";
+            empty.textContent = "No match";
+            list.appendChild(empty);
+          } else {
+            rows.forEach((option, index) => {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.className = "combo-option";
+              button.textContent = option.textContent;
+              button.addEventListener("mousedown", (event) => {
+                event.preventDefault();
+                choose(option.value);
+              });
+              button.addEventListener("mouseenter", () => setActive(index));
+              list.appendChild(button);
+            });
+          }
+          list.classList.remove("hidden");
+          input.setAttribute("aria-expanded", "true");
+        }
+
+        function setActive(index) {
+          const buttons = [...list.querySelectorAll(".combo-option")];
+          if (!buttons.length) return;
+          active = (index + buttons.length) % buttons.length;
+          buttons.forEach((button, item) => button.classList.toggle("active", item === active));
+          buttons[active].scrollIntoView({ block: "nearest" });
+        }
+
+        function choose(value) {
+          select.value = value;
+          list.classList.add("hidden");
+          input.setAttribute("aria-expanded", "false");
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+
+        Object.defineProperty(select, "value", {
+          configurable: true,
+          get() { return valueProp.get.call(select); },
+          set(value) {
+            valueProp.set.call(select, value);
+            syncFromSelect();
+          }
+        });
+
+        input.addEventListener("focus", () => {
+          input.select();
+          paint("");
+        });
+        input.addEventListener("input", () => {
+          if (input.value.trim().toLowerCase() !== labelFor(select.value).toLowerCase()) {
+            valueProp.set.call(select, "");
+            if (select.hasAttribute("data-allow-new")) select.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          paint(input.value);
+        });
+        input.addEventListener("keydown", (event) => {
+          const buttons = [...list.querySelectorAll(".combo-option")];
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            if (list.classList.contains("hidden")) paint(input.value);
+            setActive(active + 1);
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            setActive(active < 0 ? buttons.length - 1 : active - 1);
+          } else if (event.key === "Enter" && !list.classList.contains("hidden")) {
+            event.preventDefault();
+            const picked = active >= 0 ? buttons[active] : (buttons.length === 1 ? buttons[0] : null);
+            if (picked) {
+              const match = choices().find((option) => option.textContent === picked.textContent);
+              if (match) choose(match.value);
+            }
+          } else if (event.key === "Escape") {
+            list.classList.add("hidden");
+            input.setAttribute("aria-expanded", "false");
+          }
+        });
+        input.addEventListener("blur", () => {
+          setTimeout(() => {
+            list.classList.add("hidden");
+            input.setAttribute("aria-expanded", "false");
+            const exact = choices().find((option) => option.textContent.toLowerCase() === input.value.trim().toLowerCase());
+            if (exact) choose(exact.value);
+            else if (select.hasAttribute("data-allow-new")) {
+              valueProp.set.call(select, "");
+              select.dispatchEvent(new Event("change", { bubbles: true }));
+            } else input.value = labelFor(select.value);
+          }, 150);
+        });
+        new MutationObserver(syncFromSelect).observe(select, { attributes: true, attributeFilter: ["disabled"] });
+        syncFromSelect();
+      });
+    }
+
+    function syncBuatan() {
+      const selected = (catalogData.jenama || []).find((row) => row.id === document.getElementById("model-jenama").value);
+      const draft = models.find((row) => row.id === modelEditId);
+      const buatan = document.getElementById("model-buatan");
+      if (selected) buatan.value = selected.buatan || "";
+      else if (draft && draft.jenamaId === document.getElementById("model-jenama").value) buatan.value = draft.buatan || "";
+      else buatan.value = "";
+    }
+
+    function syncSenggatan() {
+      const jenis = (catalogData.jenisAlat || []).find((row) => row.id === document.getElementById("model-jenis").value);
+      const seng = document.getElementById("model-senggatan");
+      const draft = models.find((row) => row.id === modelEditId);
+      if (jenis && jenisSkipsSenggatan(jenis.text)) {
+        seng.disabled = true;
+        seng.innerHTML = `<option value="N/A">N/A</option>`;
+        seng.value = "N/A";
+        return;
+      }
+      if (!jenis && draft && jenisSkipsSenggatan(draft.jenisAlat) && document.getElementById("model-jenis").value === draft.jenisAlatId) {
+        seng.disabled = true;
+        seng.innerHTML = `<option value="N/A">N/A</option>`;
+        seng.value = "N/A";
+        return;
+      }
+      const keep = seng.value && seng.value !== "N/A"
+        ? seng.value
+        : (draft && !jenisSkipsSenggatan(draft.jenisAlat) ? draft.senggatanId : "");
+      seng.disabled = false;
+      fillSelect(
+        seng,
+        catalogRows("senggatan", "text"),
+        "text",
+        keep,
+        draft && draft.senggatanId ? { id: draft.senggatanId, label: draft.senggatan } : null
+      );
+    }
+
+    function refreshModelChoices() {
+      const draft = models.find((row) => row.id === modelEditId) || null;
+      const jenama = document.getElementById("model-jenama");
+      const jenis = document.getElementById("model-jenis");
+      const had = document.getElementById("model-had");
+      fillSelect(
+        jenama,
+        catalogRows("jenama", "jenama"),
+        "jenama",
+        jenama.value || draft?.jenamaId || "",
+        draft ? { id: draft.jenamaId, label: draft.jenama } : null
+      );
+      fillSelect(
+        jenis,
+        catalogRows("jenisAlat", "text"),
+        "text",
+        jenis.value || draft?.jenisAlatId || "",
+        draft ? { id: draft.jenisAlatId, label: draft.jenisAlat } : null
+      );
+      fillSelect(
+        had,
+        catalogRows("hadTerima", "text"),
+        "text",
+        had.value || draft?.hadTerimaId || "",
+        draft ? { id: draft.hadTerimaId, label: draft.hadTerima } : null
+      );
+      syncBuatan();
+      syncSenggatan();
+    }
+
+    function renderModels() {
+      const state = stateFor("model", "model");
+      const view = prepareRows(models, state, ["model", "jenama", "buatan", "jenisAlat", "hadTerima", "senggatan"]);
+      const body = document.getElementById("model-table");
+      const empty = document.getElementById("model-empty");
+      body.innerHTML = "";
+      empty.textContent = view.source === 0 ? "Nothing added yet." : "No matching records.";
+      empty.classList.toggle("hidden", view.total > 0);
+      paintListChrome("model", state, view);
+      view.rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        ["model", "jenama", "buatan", "jenisAlat", "hadTerima", "senggatan"].forEach((key) => {
+          const cell = document.createElement("td");
+          cell.textContent = row[key] || "";
+          tr.appendChild(cell);
+        });
+        const action = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+        const editBtn = document.createElement("button");
+        editBtn.className = "edit-btn";
+        editBtn.type = "button";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => startModelEdit(row));
+        actions.appendChild(editBtn);
+        const button = trashButton("Remove model");
+        button.addEventListener("click", () => removeModel(row));
+        actions.appendChild(button);
+        action.appendChild(actions);
+        tr.appendChild(action);
+        body.appendChild(tr);
+      });
+    }
+
+    function startModelEdit(row) {
+      modelEditId = row.id;
+      document.getElementById("model-name").value = row.model || "";
+      document.getElementById("model-formTitle").textContent = "Edit";
+      document.getElementById("modelSubmit").textContent = "Save changes";
+      document.getElementById("modelCancel").classList.remove("hidden");
+      document.getElementById("model-error").textContent = "";
+      document.getElementById("model-notice").classList.add("hidden");
+      refreshModelChoices();
+      document.getElementById("model-jenama").value = row.jenamaId || "";
+      document.getElementById("model-jenis").value = row.jenisAlatId || "";
+      document.getElementById("model-had").value = row.hadTerimaId || "";
+      syncBuatan();
+      syncSenggatan();
+      if (!jenisSkipsSenggatan(row.jenisAlat)) {
+        document.getElementById("model-senggatan").value = row.senggatanId || "";
+      }
+      setAddOpen(document.getElementById("model-add"), true);
+      document.getElementById("model-name").focus();
+    }
+
+    function clearModelEdit() {
+      modelEditId = null;
+      document.getElementById("modelForm").reset();
+      document.getElementById("model-formTitle").textContent = "Add";
+      document.getElementById("modelSubmit").textContent = "Add";
+      document.getElementById("modelCancel").classList.add("hidden");
+      refreshModelChoices();
+      setAddOpen(document.getElementById("model-add"), false);
+    }
+
+    async function removeModel(row) {
+      const confirmed = await confirmDelete(`Remove ${row.model || "this model"}?`);
+      if (!confirmed) return;
+      try {
+        if (modelEditId === row.id) clearModelEdit();
+        await modelsRef.child(row.id).remove();
+      } catch (err) {
+        document.getElementById("model-error").textContent = databaseMessage(err);
+      }
+    }
+
+    const stampingsRef = db.ref("scaleStampings");
+    let stampings = [];
+    let stampEditId = null;
+    let stampFilling = false;
+
+    function formatStampDate(date) {
+      const day = String(date.getDate()).padStart(2, "0");
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      return `${day}/${month}/${date.getFullYear()}`;
+    }
+
+    function parseStampDate(value) {
+      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(value || "").trim());
+      if (!match) return null;
+      const day = Number(match[1]);
+      const month = Number(match[2]);
+      const year = Number(match[3]);
+      const date = new Date(year, month - 1, day);
+      if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+      return `${year}-${match[2]}-${match[1]}`;
+    }
+
+    function fillModelList() {
+      const names = [...new Set(models.map((row) => String(row.model || "").trim()).filter(Boolean))];
+      names.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+      document.getElementById("stamp-model-list").innerHTML = names.map((name) => `<option value="${escapeHtml(name)}"></option>`).join("");
+    }
+
+    let stampOwnerKnown = false;
+
+    function stampOwnerTyped() {
+      const input = document.getElementById("stamp-owner").parentElement?.querySelector(".combo-input");
+      return input ? input.value.trim() : "";
+    }
+
+    function syncStampBuatan() {
+      const selected = (catalogData.jenama || []).find((row) => row.id === document.getElementById("stamp-jenama").value);
+      const draft = stampings.find((row) => row.id === stampEditId);
+      const buatan = document.getElementById("stamp-buatan");
+      if (selected) buatan.value = selected.buatan || "";
+      else if (draft && draft.jenamaId === document.getElementById("stamp-jenama").value) buatan.value = draft.buatan || "";
+      else buatan.value = "";
+    }
+
+    function syncStampAlamat() {
+      const select = document.getElementById("stamp-owner");
+      const alamat = document.getElementById("stamp-alamat");
+      const typed = stampOwnerTyped();
+      const owner = (catalogData.owner || []).find((row) => row.id === select.value)
+        || (catalogData.owner || []).find((row) => String(row.name || "").trim().toLowerCase() === typed.toLowerCase());
+      if (owner && (select.value === owner.id || typed.toLowerCase() === String(owner.name || "").trim().toLowerCase())) {
+        stampOwnerKnown = true;
+        alamat.disabled = true;
+        alamat.setAttribute("aria-readonly", "true");
+        alamat.value = owner.alamat || "";
+        return;
+      }
+      if (typed) {
+        if (stampOwnerKnown) alamat.value = "";
+        stampOwnerKnown = false;
+        alamat.disabled = false;
+        alamat.removeAttribute("aria-readonly");
+        return;
+      }
+      stampOwnerKnown = false;
+      alamat.disabled = true;
+      alamat.setAttribute("aria-readonly", "true");
+      alamat.value = "";
+    }
+
+    function syncStampSenggatan() {
+      const jenis = (catalogData.jenisAlat || []).find((row) => row.id === document.getElementById("stamp-jenis").value);
+      const seng = document.getElementById("stamp-senggatan");
+      const draft = stampings.find((row) => row.id === stampEditId);
+      const jenisText = jenis ? jenis.text : (draft && document.getElementById("stamp-jenis").value === draft.jenisAlatId ? draft.jenisAlat : "");
+      if (jenisText && jenisSkipsSenggatan(jenisText)) {
+        seng.disabled = true;
+        seng.innerHTML = `<option value="N/A">N/A</option>`;
+        seng.value = "N/A";
+        return;
+      }
+      const keep = seng.value && seng.value !== "N/A" ? seng.value : (draft && !jenisSkipsSenggatan(draft.jenisAlat) ? draft.senggatanId : "");
+      seng.disabled = false;
+      fillSelect(seng, catalogRows("senggatan", "text"), "text", keep, draft && draft.senggatanId ? { id: draft.senggatanId, label: draft.senggatan } : null);
+    }
+
+    function refreshStampChoices() {
+      const draft = stampings.find((row) => row.id === stampEditId) || null;
+      const had = document.getElementById("stamp-had");
+      const jenis = document.getElementById("stamp-jenis");
+      const jenama = document.getElementById("stamp-jenama");
+      const owner = document.getElementById("stamp-owner");
+      const keadaan = document.getElementById("stamp-keadaan");
+      fillSelect(had, catalogRows("hadTerima", "text"), "text", had.value || draft?.hadTerimaId || "", draft ? { id: draft.hadTerimaId, label: draft.hadTerima } : null);
+      fillSelect(jenis, catalogRows("jenisAlat", "text"), "text", jenis.value || draft?.jenisAlatId || "", draft ? { id: draft.jenisAlatId, label: draft.jenisAlat } : null);
+      fillSelect(jenama, catalogRows("jenama", "jenama"), "jenama", jenama.value || draft?.jenamaId || "", draft ? { id: draft.jenamaId, label: draft.jenama } : null);
+      fillSelect(owner, catalogRows("owner", "name"), "name", owner.value || draft?.ownerId || "", draft ? { id: draft.ownerId, label: draft.ownerName } : null);
+      fillSelect(keadaan, catalogRows("keadaan", "text"), "text", keadaan.value || draft?.keadaanId || "", draft ? { id: draft.keadaanId, label: draft.keadaan } : null);
+      if (!stampEditId && !keadaan.value) {
+        const baru = (catalogData.keadaan || []).find((row) => String(row.text || "").trim().toLowerCase() === "baru");
+        if (baru) keadaan.value = baru.id;
+      }
+      syncStampAlamat();
+      syncStampBuatan();
+      syncStampSenggatan();
+      fillModelList();
+    }
+
+    function applyStampModel() {
+      if (stampFilling) return;
+      const name = document.getElementById("stamp-model").value.trim().toLowerCase();
+      const hadId = document.getElementById("stamp-had").value;
+      if (!name || !hadId) return;
+      const match = models.find((row) => String(row.model || "").trim().toLowerCase() === name && row.hadTerimaId === hadId);
+      if (!match) return;
+      document.getElementById("stamp-jenis").value = match.jenisAlatId || "";
+      document.getElementById("stamp-jenama").value = match.jenamaId || "";
+      syncStampBuatan();
+      syncStampSenggatan();
+      if (!jenisSkipsSenggatan(match.jenisAlat)) {
+        document.getElementById("stamp-senggatan").value = match.senggatanId || "";
+      }
+    }
+
+    function stampStatus(row) {
+      return String(row.noDaftar || "").trim() ? "Done" : "Pending";
+    }
+
+    function renderStampings() {
+      const state = stateFor("stamp", "tarikhKey");
+      stampings.forEach((row) => { row.status = stampStatus(row); });
+      const keys = ["status", "tarikh", "model", "jenisAlat", "hadTerima", "senggatan", "jenama", "buatan", "noSiri", "ownerName", "ownerAlamat", "keadaan", "kodStiker", "noPelekat", "noDaftar", "fi"];
+      const view = prepareRows(stampings, state, keys);
+      const body = document.getElementById("stamp-table");
+      const empty = document.getElementById("stamp-empty");
+      body.innerHTML = "";
+      empty.textContent = view.source === 0 ? "Nothing added yet." : "No matching records.";
+      empty.classList.toggle("hidden", view.total > 0);
+      paintListChrome("stamp", state, view);
+      const columns = ["tarikh", "model", "jenisAlat", "hadTerima", "senggatan", "jenama", "buatan", "noSiri", "ownerName", "ownerAlamat", "keadaan", "kodStiker", "noPelekat", "noDaftar", "fi"];
+      view.rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        const checkCell = document.createElement("td");
+        checkCell.className = "check-col";
+        const checkLabel = document.createElement("label");
+        checkLabel.className = "row-check";
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = !!row.checked;
+        box.setAttribute("aria-label", `Select ${row.model || "record"}`);
+        box.addEventListener("change", async () => {
+          try {
+            await stampingsRef.child(row.id).update({ checked: box.checked });
+          } catch (err) {
+            box.checked = !box.checked;
+            document.getElementById("stamp-error").textContent = databaseMessage(err);
+          }
+        });
+        checkLabel.appendChild(box);
+        checkCell.appendChild(checkLabel);
+        tr.appendChild(checkCell);
+        const statusCell = document.createElement("td");
+        const status = document.createElement("span");
+        status.className = row.status === "Done" ? "status-done" : "status-pending";
+        status.textContent = row.status;
+        statusCell.appendChild(status);
+        tr.appendChild(statusCell);
+        columns.forEach((key) => {
+          const cell = document.createElement("td");
+          if (key === "ownerAlamat") cell.className = "wrap";
+          cell.textContent = row[key] || "";
+          tr.appendChild(cell);
+        });
+        const action = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "row-actions";
+        const editBtn = document.createElement("button");
+        editBtn.className = "edit-btn";
+        editBtn.type = "button";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => startStampEdit(row));
+        actions.appendChild(editBtn);
+        const button = trashButton("Remove stamping");
+        button.addEventListener("click", () => removeStamping(row));
+        actions.appendChild(button);
+        action.appendChild(actions);
+        tr.appendChild(action);
+        body.appendChild(tr);
+      });
+    }
+
+    function startStampEdit(row) {
+      stampFilling = true;
+      stampEditId = row.id;
+      document.getElementById("stamp-tarikh").value = row.tarikh || "";
+      document.getElementById("stamp-model").value = row.model || "";
+      document.getElementById("stamp-siri").value = row.noSiri === "N/A" ? "" : (row.noSiri || "");
+      document.getElementById("stamp-stiker").value = row.kodStiker || "";
+      document.getElementById("stamp-pelekat").value = row.noPelekat || "";
+      document.getElementById("stamp-daftar").value = row.noDaftar || "";
+      document.getElementById("stamp-fi").value = row.fi || "";
+      document.getElementById("stamp-formTitle").textContent = "Edit";
+      document.getElementById("stampSubmit").textContent = "Save changes";
+      document.getElementById("stampCancel").classList.remove("hidden");
+      document.getElementById("stamp-error").textContent = "";
+      document.getElementById("stamp-notice").classList.add("hidden");
+      refreshStampChoices();
+      document.getElementById("stamp-had").value = row.hadTerimaId || "";
+      document.getElementById("stamp-jenis").value = row.jenisAlatId || "";
+      document.getElementById("stamp-jenama").value = row.jenamaId || "";
+      document.getElementById("stamp-owner").value = row.ownerId || "";
+      document.getElementById("stamp-keadaan").value = row.keadaanId || "";
+      syncStampBuatan();
+      syncStampAlamat();
+      syncStampSenggatan();
+      if (!jenisSkipsSenggatan(row.jenisAlat)) document.getElementById("stamp-senggatan").value = row.senggatanId || "";
+      stampFilling = false;
+      setAddOpen(document.getElementById("stamp-add"), true);
+      document.getElementById("stamp-tarikh").focus();
+    }
+
+    function clearStampEdit() {
+      stampEditId = null;
+      document.getElementById("stampForm").reset();
+      document.getElementById("stamp-formTitle").textContent = "Add";
+      document.getElementById("stampSubmit").textContent = "Add";
+      document.getElementById("stampCancel").classList.add("hidden");
+      document.getElementById("stamp-tarikh").value = formatStampDate(new Date());
+      refreshStampChoices();
+      setAddOpen(document.getElementById("stamp-add"), false);
+    }
+
+    async function removeStamping(row) {
+      const confirmed = await confirmDelete(`Remove ${row.model || "this record"}?`);
+      if (!confirmed) return;
+      try {
+        if (stampEditId === row.id) clearStampEdit();
+        await stampingsRef.child(row.id).remove();
+      } catch (err) {
+        document.getElementById("stamp-error").textContent = databaseMessage(err);
+      }
+    }
+
+    function bindStampings() {
+      stampingsRef.on("value", (snap) => {
+        stampings = recordsFromSnap(snap);
+        renderStampings();
+      }, (err) => {
+        document.getElementById("stamp-error").textContent = databaseMessage(err);
+      });
+      if (!document.getElementById("stamp-tarikh").value) {
+        document.getElementById("stamp-tarikh").value = formatStampDate(new Date());
+      }
+    }
+
+    function bindCatalogs() {
+      catalogs.forEach((catalog) => {
+        db.ref(catalog.path).on("value", (snap) => {
+          catalogData[catalog.id] = recordsFromSnap(snap);
+          renderCatalog(catalog);
+          if (["jenama", "jenisAlat", "hadTerima", "senggatan"].includes(catalog.id)) refreshModelChoices();
+          if (["jenama", "jenisAlat", "hadTerima", "senggatan", "keadaan", "owner"].includes(catalog.id)) refreshStampChoices();
+        }, (err) => {
+          const error = document.getElementById(`${catalog.id}-error`);
+          if (error) error.textContent = databaseMessage(err);
+        });
+      });
+    }
+
+    function bindModels() {
+      modelsRef.on("value", (snap) => {
+        models = recordsFromSnap(snap);
+        renderModels();
+        fillModelList();
+      }, (err) => {
+        document.getElementById("model-error").textContent = databaseMessage(err);
+      });
+    }
+
+    function showSection(id) {
+      const user = signedInUser();
+      if (user && !sectionAllowed(id, user)) {
+        const next = firstAllowedSection(user);
+        if (next && next !== id) showSection(next);
+        return;
+      }
+      document.querySelectorAll(".view").forEach((view) => {
+        view.classList.toggle("hidden", view.id !== `section-${id}`);
+      });
+      document.querySelectorAll(".nav-btn[data-section]").forEach((button) => {
+        const on = button.dataset.section === id;
+        button.classList.toggle("active", on);
+        if (on) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+      const infoActive = ["jenisAlat", "jenama", "hadTerima", "senggatan", "keadaan"].includes(id);
+      document.getElementById("scaleInfoToggle").classList.toggle("group-current", infoActive);
+      if (infoActive) {
+        document.getElementById("scaleInfoGroup").classList.add("open");
+        document.getElementById("scaleInfoToggle").setAttribute("aria-expanded", "true");
+      }
+      document.getElementById("pageTitle").textContent = pageTitles[id] || "TLT Weighing";
+      if (PHONE_QUERY.matches) setSidebar(false);
+    }
+
+    document.querySelector(".nav").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-section]");
+      if (!button) return;
+      showSection(button.dataset.section);
+    });
+
+    document.getElementById("scaleInfoToggle").addEventListener("click", () => {
+      const group = document.getElementById("scaleInfoGroup");
+      const open = group.classList.toggle("open");
+      document.getElementById("scaleInfoToggle").setAttribute("aria-expanded", String(open));
+    });
+
+    buildCatalogs();
+
+    document.getElementById("users-search").addEventListener("input", (event) => {
+      const state = stateFor("users", "name");
+      state.query = event.target.value;
+      state.page = 1;
+      renderUsers();
+    });
+
+    document.getElementById("section-users").addEventListener("click", (event) => {
+      const sort = event.target.closest(".sort-btn");
+      if (sort) {
+        const state = stateFor("users", "name");
+        if (state.sortKey === sort.dataset.sort) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        else {
+          state.sortKey = sort.dataset.sort;
+          state.sortDir = "asc";
+        }
+        state.page = 1;
+        renderUsers();
+      }
+    });
+
+    document.getElementById("users-prev").addEventListener("click", () => {
+      const state = stateFor("users", "name");
+      state.page -= 1;
+      renderUsers();
+    });
+
+    document.getElementById("users-next").addEventListener("click", () => {
+      const state = stateFor("users", "name");
+      state.page += 1;
+      renderUsers();
+    });
+
+    document.getElementById("users-size").addEventListener("change", (event) => {
+      const state = stateFor("users", "name");
+      state.pageSize = event.target.value;
+      state.page = 1;
+      renderUsers();
+    });
+
+    document.getElementById("model-addToggle").addEventListener("click", () => {
+      const card = document.getElementById("model-add");
+      if (!card.classList.contains("collapsed")) {
+        document.getElementById("model-notice").classList.add("hidden");
+        document.getElementById("model-error").textContent = "";
+        clearModelEdit();
+        return;
+      }
+      setAddOpen(card, true);
+      document.getElementById("model-name").focus();
+    });
+
+    document.getElementById("model-jenama").addEventListener("change", syncBuatan);
+    document.getElementById("model-jenis").addEventListener("change", syncSenggatan);
+    document.getElementById("modelCancel").addEventListener("click", () => {
+      document.getElementById("model-notice").classList.add("hidden");
+      document.getElementById("model-error").textContent = "";
+      clearModelEdit();
+    });
+
+    document.getElementById("modelForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const model = document.getElementById("model-name").value.trim();
+      const jenama = (catalogData.jenama || []).find((row) => row.id === document.getElementById("model-jenama").value);
+      const jenis = (catalogData.jenisAlat || []).find((row) => row.id === document.getElementById("model-jenis").value);
+      const had = (catalogData.hadTerima || []).find((row) => row.id === document.getElementById("model-had").value);
+      const error = document.getElementById("model-error");
+      const notice = document.getElementById("model-notice");
+      const skip = jenis && jenisSkipsSenggatan(jenis.text);
+      const seng = skip ? null : (catalogData.senggatan || []).find((row) => row.id === document.getElementById("model-senggatan").value);
+      if (!model || !jenama || !jenis || !had || (!skip && !seng)) {
+        error.textContent = "Key in the model, then choose Jenama, Jenis Alat, Had Terima, and Senggatan.";
+        return;
+      }
+      const record = {
+        model,
+        jenamaId: jenama.id,
+        jenama: jenama.jenama,
+        buatan: jenama.buatan || "",
+        jenisAlatId: jenis.id,
+        jenisAlat: jenis.text,
+        hadTerimaId: had.id,
+        hadTerima: had.text,
+        senggatanId: skip ? "" : seng.id,
+        senggatan: skip ? "N/A" : seng.text
+      };
+      const submitBtn = document.getElementById("modelSubmit");
+      submitBtn.disabled = true;
+      try {
+        if (modelEditId) {
+          await modelsRef.child(modelEditId).update(record);
+          clearModelEdit();
+          notice.textContent = `${model} was updated.`;
+        } else {
+          await modelsRef.push(record);
+          document.getElementById("modelForm").reset();
+          refreshModelChoices();
+          setAddOpen(document.getElementById("model-add"), false);
+          notice.textContent = `${model} was added.`;
+        }
+        error.textContent = "";
+        notice.classList.remove("hidden");
+      } catch (err) {
+        notice.classList.add("hidden");
+        error.textContent = databaseMessage(err);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("model-search").addEventListener("input", (event) => {
+      const state = stateFor("model", "model");
+      state.query = event.target.value;
+      state.page = 1;
+      renderModels();
+    });
+
+    document.getElementById("section-model").addEventListener("click", (event) => {
+      const sort = event.target.closest(".sort-btn");
+      if (!sort) return;
+      const state = stateFor("model", "model");
+      if (state.sortKey === sort.dataset.sort) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+      else {
+        state.sortKey = sort.dataset.sort;
+        state.sortDir = "asc";
+      }
+      state.page = 1;
+      renderModels();
+    });
+
+    document.getElementById("model-prev").addEventListener("click", () => {
+      const state = stateFor("model", "model");
+      state.page -= 1;
+      renderModels();
+    });
+
+    document.getElementById("model-next").addEventListener("click", () => {
+      const state = stateFor("model", "model");
+      state.page += 1;
+      renderModels();
+    });
+
+    document.getElementById("model-size").addEventListener("change", (event) => {
+      const state = stateFor("model", "model");
+      state.pageSize = event.target.value;
+      state.page = 1;
+      renderModels();
+    });
+
+    document.getElementById("stamp-addToggle").addEventListener("click", () => {
+      const card = document.getElementById("stamp-add");
+      if (!card.classList.contains("collapsed")) {
+        document.getElementById("stamp-notice").classList.add("hidden");
+        document.getElementById("stamp-error").textContent = "";
+        clearStampEdit();
+        return;
+      }
+      if (!document.getElementById("stamp-tarikh").value) {
+        document.getElementById("stamp-tarikh").value = formatStampDate(new Date());
+      }
+      refreshStampChoices();
+      setAddOpen(card, true);
+      document.getElementById("stamp-tarikh").focus();
+    });
+
+    document.getElementById("stamp-model").addEventListener("input", applyStampModel);
+    document.getElementById("stamp-had").addEventListener("change", applyStampModel);
+    document.getElementById("stamp-jenis").addEventListener("change", syncStampSenggatan);
+    document.getElementById("stamp-jenama").addEventListener("change", syncStampBuatan);
+    document.getElementById("stamp-owner").addEventListener("change", syncStampAlamat);
+    document.getElementById("stampCancel").addEventListener("click", () => {
+      document.getElementById("stamp-notice").classList.add("hidden");
+      document.getElementById("stamp-error").textContent = "";
+      clearStampEdit();
+    });
+
+    document.getElementById("stampForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const tarikh = document.getElementById("stamp-tarikh").value.trim();
+      const tarikhKey = parseStampDate(tarikh);
+      const modelName = document.getElementById("stamp-model").value.trim();
+      const had = (catalogData.hadTerima || []).find((row) => row.id === document.getElementById("stamp-had").value);
+      const jenis = (catalogData.jenisAlat || []).find((row) => row.id === document.getElementById("stamp-jenis").value);
+      const jenama = (catalogData.jenama || []).find((row) => row.id === document.getElementById("stamp-jenama").value);
+      const typedOwner = stampOwnerTyped();
+      let owner = (catalogData.owner || []).find((row) => row.id === document.getElementById("stamp-owner").value)
+        || (catalogData.owner || []).find((row) => String(row.name || "").trim().toLowerCase() === typedOwner.toLowerCase());
+      const keadaan = (catalogData.keadaan || []).find((row) => row.id === document.getElementById("stamp-keadaan").value);
+      const skip = jenis && jenisSkipsSenggatan(jenis.text);
+      const seng = skip ? null : (catalogData.senggatan || []).find((row) => row.id === document.getElementById("stamp-senggatan").value);
+      const error = document.getElementById("stamp-error");
+      const notice = document.getElementById("stamp-notice");
+      if (!tarikhKey) {
+        notice.classList.add("hidden");
+        error.textContent = "Use the date format DD/MM/YYYY.";
+        return;
+      }
+      if (!modelName || !had || !jenis || !jenama || (!owner && !typedOwner) || !keadaan || (!skip && !seng)) {
+        notice.classList.add("hidden");
+        error.textContent = "Fill the date, model, Had Terima, Jenis Alat, Senggatan, Jenama, owner, and Keadaan Alat.";
+        return;
+      }
+      const matched = models.find((row) => String(row.model || "").trim().toLowerCase() === modelName.toLowerCase() && row.hadTerimaId === had.id);
+      const record = {
+        tarikh,
+        tarikhKey,
+        model: matched ? matched.model : modelName,
+        modelId: matched ? matched.id : "",
+        jenisAlatId: jenis.id,
+        jenisAlat: jenis.text,
+        hadTerimaId: had.id,
+        hadTerima: had.text,
+        senggatanId: skip ? "" : seng.id,
+        senggatan: skip ? "N/A" : seng.text,
+        jenamaId: jenama.id,
+        jenama: jenama.jenama,
+        buatan: jenama.buatan || "",
+        noSiri: document.getElementById("stamp-siri").value.trim() || "N/A",
+        ownerId: "",
+        ownerName: "",
+        ownerAlamat: "",
+        keadaanId: keadaan.id,
+        keadaan: keadaan.text,
+        kodStiker: document.getElementById("stamp-stiker").value.trim(),
+        noPelekat: document.getElementById("stamp-pelekat").value.trim(),
+        noDaftar: document.getElementById("stamp-daftar").value.trim(),
+        fi: document.getElementById("stamp-fi").value.trim()
+      };
+      const submitBtn = document.getElementById("stampSubmit");
+      submitBtn.disabled = true;
+      try {
+        if (owner) {
+          record.ownerId = owner.id;
+          record.ownerName = owner.name;
+          record.ownerAlamat = owner.alamat || "";
+        } else {
+          const ownerAlamat = document.getElementById("stamp-alamat").value.trim();
+          const created = await db.ref("owners").push({ name: typedOwner, alamat: ownerAlamat });
+          record.ownerId = created.key;
+          record.ownerName = typedOwner;
+          record.ownerAlamat = ownerAlamat;
+        }
+        if (stampEditId) {
+          await stampingsRef.child(stampEditId).update(record);
+          clearStampEdit();
+          notice.textContent = "Updated.";
+        } else {
+          record.checked = false;
+          await stampingsRef.push(record);
+          clearStampEdit();
+          notice.textContent = "Saved.";
+        }
+        error.textContent = "";
+        notice.classList.remove("hidden");
+      } catch (err) {
+        notice.classList.add("hidden");
+        error.textContent = databaseMessage(err);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("stamp-search").addEventListener("input", (event) => {
+      const state = stateFor("stamp", "tarikhKey");
+      state.query = event.target.value;
+      state.page = 1;
+      renderStampings();
+    });
+
+    document.getElementById("section-stamping").addEventListener("click", (event) => {
+      const sort = event.target.closest(".sort-btn");
+      if (!sort) return;
+      const state = stateFor("stamp", "tarikhKey");
+      if (state.sortKey === sort.dataset.sort) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+      else {
+        state.sortKey = sort.dataset.sort;
+        state.sortDir = "asc";
+      }
+      state.page = 1;
+      renderStampings();
+    });
+
+    document.getElementById("stamp-prev").addEventListener("click", () => {
+      const state = stateFor("stamp", "tarikhKey");
+      state.page -= 1;
+      renderStampings();
+    });
+
+    document.getElementById("stamp-next").addEventListener("click", () => {
+      const state = stateFor("stamp", "tarikhKey");
+      state.page += 1;
+      renderStampings();
+    });
+
+    document.getElementById("stamp-size").addEventListener("change", (event) => {
+      const state = stateFor("stamp", "tarikhKey");
+      state.pageSize = event.target.value;
+      state.page = 1;
+      renderStampings();
+    });
+
+    document.getElementById("catalogRoot").addEventListener("change", (event) => {
+      const select = event.target.closest("[data-page-size]");
+      if (!select) return;
+      const catalog = catalogs.find((item) => item.id === select.dataset.pageSize);
+      if (!catalog) return;
+      const state = stateFor(catalog.id, catalog.fields[0].key);
+      state.pageSize = select.value;
+      state.page = 1;
+      renderCatalog(catalog);
+    });
+
+    document.getElementById("catalogRoot").addEventListener("input", (event) => {
+      const input = event.target.closest("[data-list-search]");
+      if (!input) return;
+      const catalog = catalogs.find((item) => item.id === input.dataset.listSearch);
+      const state = stateFor(catalog.id, catalog.fields[0].key);
+      state.query = input.value;
+      state.page = 1;
+      renderCatalog(catalog);
+    });
+
+    document.getElementById("catalogRoot").addEventListener("click", (event) => {
+      const sort = event.target.closest(".sort-btn");
+      if (sort?.dataset.list) {
+        const catalog = catalogs.find((item) => item.id === sort.dataset.list);
+        if (!catalog) return;
+        const state = stateFor(catalog.id, catalog.fields[0].key);
+        if (state.sortKey === sort.dataset.sort) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        else {
+          state.sortKey = sort.dataset.sort;
+          state.sortDir = "asc";
+        }
+        state.page = 1;
+        renderCatalog(catalog);
+        return;
+      }
+      const pageBtn = event.target.closest("[data-page]");
+      if (!pageBtn?.dataset.list) return;
+      const catalog = catalogs.find((item) => item.id === pageBtn.dataset.list);
+      if (!catalog) return;
+      const state = stateFor(catalog.id, catalog.fields[0].key);
+      state.page += pageBtn.dataset.page === "next" ? 1 : -1;
+      renderCatalog(catalog);
+    });
+
     async function start() {
+      bindChooseCombos();
       const error = document.getElementById("loginError");
       signInBtn.disabled = true;
       signInBtn.textContent = "Connecting...";
       try {
-        const adminSnap = await get(ref(db, "users/admin"));
+        const adminSnap = await db.ref("users/admin").once("value");
         if (!adminSnap.exists()) {
-          await set(ref(db, "users/admin"), {
+          await db.ref("users/admin").set({
             name: "System Admin",
             username: "admin",
             passwordHash: await hashPassword("admin123"),
-            role: "Administrator"
+            access: fullAccess()
           });
         }
       } catch (err) {
@@ -726,11 +2867,12 @@
         return;
       }
 
-      onValue(usersRef, (snap) => {
-        users = [];
-        snap.forEach((child) => {
-          users.push({ id: child.key, ...child.val() });
-        });
+      bindCatalogs();
+      bindModels();
+      bindStampings();
+
+      usersRef.on("value", (snap) => {
+        users = recordsFromSnap(snap);
         users.sort((a, b) => a.username.localeCompare(b.username));
         const session = localStorage.getItem(SESSION_KEY);
         const signedIn = users.some((user) => user.id === session);
@@ -751,6 +2893,7 @@
           const current = users.find((user) => user.id === session);
           document.getElementById("currentUser").textContent = current ? current.name : session;
           renderUsers();
+          applyNavAccess();
         }
       }, (err) => {
         error.textContent = databaseMessage(err);
