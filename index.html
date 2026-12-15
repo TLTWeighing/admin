@@ -468,6 +468,32 @@
       padding: 12px 10px;
       border-bottom: 1px solid var(--line);
       white-space: nowrap;
+      vertical-align: top;
+    }
+
+    th.stack, td.stack { white-space: normal; }
+
+    .stack-head, .stack-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .stack-head .sort-btn { line-height: 1.3; }
+
+    .stack-line {
+      min-height: 1.35em;
+      line-height: 1.35;
+    }
+
+    td.stack-owner { max-width: 240px; }
+
+    td.stack-owner .stack-line { white-space: normal; }
+
+    .stack-muted {
+      color: var(--muted);
+      font-size: 13px;
     }
 
     th {
@@ -981,17 +1007,33 @@
                 <thead>
                   <tr>
                     <th class="check-col"></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="status">Status <span class="mark"></span></button></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="tarikhKey">Tarikh <span class="mark"></span></button></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="model">Model <span class="mark"></span></button></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="jenisAlat">Jenis Alat <span class="mark"></span></button></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="hadTerima">Had Terima <span class="mark"></span></button></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="senggatan">Senggatan <span class="mark"></span></button></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="jenama">Jenama <span class="mark"></span></button></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="buatan">Buatan <span class="mark"></span></button></th>
+                    <th class="stack">
+                      <div class="stack-head">
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="status">Status <span class="mark"></span></button>
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="tarikhKey">Tarikh <span class="mark"></span></button>
+                      </div>
+                    </th>
+                    <th class="stack">
+                      <div class="stack-head">
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="jenisAlat">Jenis Alat <span class="mark"></span></button>
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="jenama">Jenama <span class="mark"></span></button>
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="buatan">Buatan <span class="mark"></span></button>
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="model">Model <span class="mark"></span></button>
+                      </div>
+                    </th>
+                    <th class="stack">
+                      <div class="stack-head">
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="hadTerima">Had Terima <span class="mark"></span></button>
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="senggatan">Senggatan <span class="mark"></span></button>
+                      </div>
+                    </th>
                     <th><button class="sort-btn" type="button" data-list="stamp" data-sort="noSiri">No. Siri <span class="mark"></span></button></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="ownerName">Pemilik <span class="mark"></span></button></th>
-                    <th><button class="sort-btn" type="button" data-list="stamp" data-sort="ownerAlamat">Alamat <span class="mark"></span></button></th>
+                    <th class="stack">
+                      <div class="stack-head">
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="ownerName">Pemilik <span class="mark"></span></button>
+                        <button class="sort-btn" type="button" data-list="stamp" data-sort="ownerAlamat">Alamat <span class="mark"></span></button>
+                      </div>
+                    </th>
                     <th><button class="sort-btn" type="button" data-list="stamp" data-sort="keadaan">Keadaan <span class="mark"></span></button></th>
                     <th><button class="sort-btn" type="button" data-list="stamp" data-sort="kodStiker">Kod Stiker <span class="mark"></span></button></th>
                     <th><button class="sort-btn" type="button" data-list="stamp" data-sort="noPelekat">No. Pelekat <span class="mark"></span></button></th>
@@ -2308,6 +2350,25 @@
       return String(row.noDaftar || "").trim() ? "Done" : "Pending";
     }
 
+    function stackCell(items, className) {
+      const cell = document.createElement("td");
+      cell.className = className ? `stack ${className}` : "stack";
+      const wrap = document.createElement("div");
+      wrap.className = "stack-lines";
+      items.forEach((item) => {
+        if (item instanceof Node) {
+          wrap.appendChild(item);
+          return;
+        }
+        const line = document.createElement("div");
+        line.className = "stack-line";
+        line.textContent = item || "";
+        wrap.appendChild(line);
+      });
+      cell.appendChild(wrap);
+      return cell;
+    }
+
     function renderStampings() {
       const state = stateFor("stamp", "tarikhKey");
       stampings.forEach((row) => { row.status = stampStatus(row); });
@@ -2319,7 +2380,6 @@
       empty.textContent = view.source === 0 ? "Nothing added yet." : "No matching records.";
       empty.classList.toggle("hidden", view.total > 0);
       paintListChrome("stamp", state, view);
-      const columns = ["tarikh", "model", "jenisAlat", "hadTerima", "senggatan", "jenama", "buatan", "noSiri", "ownerName", "ownerAlamat", "keadaan", "kodStiker", "noPelekat", "noDaftar", "fi"];
       view.rows.forEach((row) => {
         const tr = document.createElement("tr");
         const checkCell = document.createElement("td");
@@ -2341,15 +2401,27 @@
         checkLabel.appendChild(box);
         checkCell.appendChild(checkLabel);
         tr.appendChild(checkCell);
-        const statusCell = document.createElement("td");
         const status = document.createElement("span");
         status.className = row.status === "Done" ? "status-done" : "status-pending";
         status.textContent = row.status;
-        statusCell.appendChild(status);
-        tr.appendChild(statusCell);
-        columns.forEach((key) => {
+        const dateLine = document.createElement("div");
+        dateLine.className = "stack-line";
+        dateLine.textContent = row.tarikh || "";
+        tr.appendChild(stackCell([status, dateLine]));
+        tr.appendChild(stackCell(["jenisAlat", "jenama", "buatan", "model"].map((key) => row[key] || "")));
+        tr.appendChild(stackCell(["hadTerima", "senggatan"].map((key) => row[key] || "")));
+        const siriCell = document.createElement("td");
+        siriCell.textContent = row.noSiri || "";
+        tr.appendChild(siriCell);
+        const ownerLines = ["ownerName", "ownerAlamat"].map((key) => {
+          const line = document.createElement("div");
+          line.className = key === "ownerAlamat" ? "stack-line stack-muted" : "stack-line";
+          line.textContent = row[key] || "";
+          return line;
+        });
+        tr.appendChild(stackCell(ownerLines, "stack-owner"));
+        ["keadaan", "kodStiker", "noPelekat", "noDaftar", "fi"].forEach((key) => {
           const cell = document.createElement("td");
-          if (key === "ownerAlamat") cell.className = "wrap";
           cell.textContent = row[key] || "";
           tr.appendChild(cell);
         });
