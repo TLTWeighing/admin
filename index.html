@@ -363,6 +363,21 @@
       margin: 0;
       font-size: 18px;
       letter-spacing: -0.02em;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .topbar-stamp {
+      display: flex;
+      flex-shrink: 0;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .topbar-stamp .gen-btn {
+      min-width: 72px;
+      padding: 8px 16px;
+      font-size: 14px;
     }
 
     .content {
@@ -371,12 +386,6 @@
 
     .page-intro {
       margin-bottom: 18px;
-    }
-
-    .page-intro h3 {
-      margin: 0 0 4px;
-      font-size: 26px;
-      letter-spacing: -0.03em;
     }
 
     .page-intro p {
@@ -531,6 +540,44 @@
       width: 240px;
       max-width: 46%;
       margin-left: auto;
+    }
+
+    .list-head-stamp {
+      flex-wrap: wrap;
+    }
+
+    .list-head-stamp input[type="search"] {
+      margin-left: auto;
+    }
+
+    .stamp-date-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .stamp-date-label input[type="date"] {
+      width: auto;
+      min-width: 152px;
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+
+    .stamp-mini-btn {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    th.check-col .head-check {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      min-height: 44px;
     }
 
     .pager {
@@ -730,6 +777,171 @@
       padding: 8px 0 0;
     }
 
+    .gen-btn {
+      min-width: 88px;
+      padding: 10px 18px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: #0f766e;
+      color: white;
+      border-radius: 10px;
+    }
+
+    .gen-btn:hover { background: var(--accent-strong); }
+    .gen-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .form-design-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .form-design-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .form-design-toolbar button,
+    .form-design-picks {
+      font-size: 13px;
+    }
+
+    .form-design-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .form-design-picks label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-weight: 650;
+    }
+
+    .form-design-picks select { width: auto; min-width: 100px; padding: 8px 10px; }
+
+    .form-canvas-wrap {
+      overflow: auto;
+      padding: 12px;
+      background: #e8edf3;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .a4-canvas {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      flex-shrink: 0;
+    }
+
+    .form-el {
+      position: absolute;
+      box-sizing: border-box;
+      cursor: move;
+      padding: 1px 2px;
+      border: 1px dashed transparent;
+      line-height: 1.35;
+      user-select: none;
+    }
+
+    .form-el:hover { border-color: #94a3b8; }
+
+    .form-el.selected {
+      border-color: var(--accent);
+      background: rgba(20, 184, 166, 0.08);
+    }
+
+    .form-el-field .form-el-label { color: var(--muted); }
+    .form-el-field .form-el-value { border-bottom: 1px solid #1e293b; min-height: 1.1em; display: inline-block; min-width: 40px; }
+    .form-el-field.no-underline .form-el-value { border-bottom: none; }
+
+    .form-el-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-el-checkbox .box {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #1e293b;
+      flex-shrink: 0;
+    }
+
+    .form-el-line {
+      height: 0;
+      padding: 0;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .form-el-image {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+    }
+
+    .form-el-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .form-el-image .img-ph {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      padding: 4px;
+    }
+
+    .form-el-text {
+      white-space: pre-wrap;
+      line-height: 1.35;
+      overflow: visible;
+    }
+
+    .form-inspector {
+      position: sticky;
+      top: calc(var(--topbar-height) + 12px);
+      font-size: 13px;
+    }
+
+    .form-inspector h4 { margin: 0 0 10px; font-size: 15px; }
+    .form-inspector .field { margin-bottom: 10px; }
+    .form-inspector .field label { font-size: 12px; }
+    .form-inspector input,
+    .form-inspector select { padding: 8px 10px; font-size: 13px; }
+    .form-inspector .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .form-inspector-empty {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    @media (max-width: 1100px) {
+      .form-design-layout { grid-template-columns: 1fr; }
+      .form-inspector { position: static; }
+    }
+
     @media (max-width: 768px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
@@ -800,6 +1012,7 @@
           </div>
         </div>
         <button class="nav-btn" type="button" data-section="owner" data-access="owner">Owner / Pemilik</button>
+        <button class="nav-btn" type="button" data-section="formDesigner" data-access="forms">Forms Setup</button>
         <button class="nav-btn" type="button" data-section="users" data-access="users">User Control</button>
       </nav>
       <div class="sidebar-foot">
@@ -817,12 +1030,15 @@
           </svg>
         </button>
         <h2 id="pageTitle">Scale Stamping</h2>
+        <div id="topbarStampActions" class="topbar-stamp">
+          <button id="genDE" class="gen-btn" type="button" title="Generate DE test form for ticked rows">DE</button>
+          <button id="genMCM" class="gen-btn" type="button" title="Generate MCM test form for ticked rows">MCM</button>
+        </div>
       </header>
 
       <main class="content">
         <div id="section-users" class="view hidden">
         <div class="page-intro">
-          <h3>Users</h3>
           <p>Add a user and choose which sections they can open.</p>
         </div>
 
@@ -848,6 +1064,7 @@
                 <label id="accessLabel">Access</label>
                 <div class="access-list" role="group" aria-labelledby="accessLabel">
                   <label><input type="checkbox" data-access-key="stamping"> Scale Stamping</label>
+                  <label><input type="checkbox" data-access-key="forms"> Forms Setup (DE / MCM design)</label>
                   <label><input type="checkbox" data-access-key="model"> Scale Model</label>
                   <label><input type="checkbox" data-access-key="scaleInfo"> Scale Info</label>
                   <label><input type="checkbox" data-access-key="owner"> Owner / Pemilik</label>
@@ -903,9 +1120,9 @@
 
         <div id="section-stamping" class="view">
           <div class="page-intro">
-            <h3>Scale Stamping</h3>
             <p>Add a stamping record. Key in a registered model and Had Terima to fill Jenis Alat, Senggatan, and Jenama.</p>
           </div>
+          <p id="stamp-gen-error" class="form-error" role="alert" style="margin:-6px 0 12px;"></p>
           <section class="card add-card collapsed" id="stamp-add">
             <button id="stamp-addToggle" class="add-toggle" type="button" aria-expanded="false" aria-controls="stamp-addBody">
               <span id="stamp-formTitle">Add</span>
@@ -998,15 +1215,26 @@
             </div>
           </section>
           <section class="card">
-            <div class="list-head">
+            <div class="list-head list-head-stamp">
               <h4>List</h4>
+              <label class="stamp-date-label">
+                Tarikh
+                <input id="stamp-date-filter" type="date" aria-label="Filter by tarikh, calendar picker">
+              </label>
+              <button id="stamp-date-clear" class="cancel-btn stamp-mini-btn hidden" type="button">All dates</button>
+              <button id="stamp-select-all" class="cancel-btn stamp-mini-btn" type="button">Select all</button>
+              <button id="stamp-select-none" class="cancel-btn stamp-mini-btn" type="button">Clear ticks</button>
               <input id="stamp-search" type="search" placeholder="Search" aria-label="Search stamping records">
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th class="check-col"></th>
+                    <th class="check-col">
+                      <label class="row-check head-check">
+                        <input id="stamp-check-page" type="checkbox" aria-label="Select all rows on this page">
+                      </label>
+                    </th>
                     <th class="stack">
                       <div class="stack-head">
                         <button class="sort-btn" type="button" data-list="stamp" data-sort="status">Status <span class="mark"></span></button>
@@ -1067,7 +1295,6 @@
 
         <div id="section-model" class="view hidden">
           <div class="page-intro">
-            <h3>Scale Model</h3>
             <p>Key in the model and choose Jenama. Buatan is filled in from that Jenama. Then choose Jenis Alat, Had Terima, and Senggatan.</p>
           </div>
           <section class="card add-card collapsed" id="model-add">
@@ -1161,6 +1388,45 @@
           </section>
         </div>
 
+        <div id="section-formDesigner" class="view hidden">
+          <div class="page-intro">
+            <p>Design one A4 page per form type. Place labels, data fields, checkboxes, lines, and logos. Saved templates are used when you generate DE or MCM from Scale Stamping.</p>
+          </div>
+          <section class="card">
+            <div class="form-design-picks">
+              <label>Form <select id="form-kind"><option value="DE">DE</option><option value="MCM">MCM</option></select></label>
+              <label>Jenis code <select id="form-code">
+                <option value="ATE">ATE</option>
+                <option value="ATN">ATN</option>
+                <option value="ATS">ATS</option>
+                <option value="ATP">ATP</option>
+                <option value="SLL">SLL</option>
+              </select></label>
+              <button id="form-preview" class="cancel-btn" type="button">Preview print</button>
+              <button id="form-save" class="primary-btn inline-btn" type="button">Save template</button>
+            </div>
+            <p id="form-design-notice" class="notice hidden"></p>
+            <p id="form-design-error" class="form-error" role="alert"></p>
+            <div class="form-design-toolbar">
+              <button type="button" class="cancel-btn" data-add-el="text">+ Title / text</button>
+              <button type="button" class="cancel-btn" data-add-el="field">+ Data field</button>
+              <button type="button" class="cancel-btn" data-add-el="checkbox">+ Checkbox</button>
+              <button type="button" class="cancel-btn" data-add-el="line">+ Underline</button>
+              <button type="button" class="cancel-btn" data-add-el="image">+ Logo / image</button>
+            </div>
+            <div class="form-design-layout">
+              <div class="form-canvas-wrap" id="form-canvas-wrap">
+                <div id="form-canvas" class="a4-canvas" aria-label="A4 form canvas"></div>
+              </div>
+              <div class="form-inspector card" style="margin:0;padding:14px;">
+                <h4>Selection</h4>
+                <p id="form-inspector-empty" class="form-inspector-empty">Click an item on the page to edit position and content.</p>
+                <div id="form-inspector-fields" class="hidden"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
         <div id="catalogRoot"></div>
       </main>
     </div>
@@ -1242,15 +1508,22 @@
     const listState = {};
 
     function stateFor(id, sortKey) {
-      if (!listState[id]) listState[id] = { query: "", sortKey, sortDir: "asc", page: 1, pageSize: "50" };
+      if (!listState[id]) {
+        const sortDir = id === "stamp" ? "desc" : "asc";
+        listState[id] = { query: "", dateFilter: "", sortKey, sortDir, page: 1, pageSize: "50" };
+      }
       return listState[id];
     }
 
     function prepareRows(rows, state, keys) {
+      let filtered = rows.slice();
+      if (state.dateFilter) {
+        filtered = filtered.filter((row) => row.tarikhKey === state.dateFilter);
+      }
       const query = state.query.trim().toLowerCase();
-      const filtered = query
-        ? rows.filter((row) => keys.some((key) => String(row[key] ?? "").toLowerCase().includes(query)))
-        : rows.slice();
+      if (query) {
+        filtered = filtered.filter((row) => keys.some((key) => String(row[key] ?? "").toLowerCase().includes(query)));
+      }
       filtered.sort((a, b) => {
         const cmp = String(a[state.sortKey] ?? "").localeCompare(String(b[state.sortKey] ?? ""), undefined, { numeric: true, sensitivity: "base" });
         return state.sortDir === "desc" ? -cmp : cmp;
@@ -1282,6 +1555,7 @@
 
     const ACCESS_OPTIONS = [
       { key: "stamping", label: "Scale Stamping", sections: ["stamping"] },
+      { key: "forms", label: "Forms Setup", sections: ["formDesigner"] },
       { key: "model", label: "Scale Model", sections: ["model"] },
       { key: "scaleInfo", label: "Scale Info", sections: ["jenisAlat", "jenama", "hadTerima", "senggatan", "keadaan"] },
       { key: "owner", label: "Owner / Pemilik", sections: ["owner"] },
@@ -1289,7 +1563,7 @@
     ];
 
     function fullAccess() {
-      return { stamping: true, model: true, scaleInfo: true, owner: true, users: true };
+      return { stamping: true, forms: true, model: true, scaleInfo: true, owner: true, users: true };
     }
 
     function userAccess(user) {
@@ -1310,7 +1584,7 @@
     }
 
     function firstAllowedSection(user) {
-      const order = ["stamping", "model", "jenisAlat", "owner", "users"];
+      const order = ["stamping", "model", "jenisAlat", "owner", "formDesigner", "users"];
       return order.find((section) => sectionAllowed(section, user)) || "";
     }
 
@@ -1620,6 +1894,7 @@
     const pageTitles = {
       users: "User Control",
       stamping: "Scale Stamping",
+      formDesigner: "Forms Setup",
       model: "Scale Model",
       jenisAlat: "Jenis Alat",
       jenama: "Jenama / Buatan",
@@ -1706,7 +1981,6 @@
         const headers = catalog.fields.map((field) => `<th><button class="sort-btn" type="button" data-list="${catalog.id}" data-sort="${field.key}">${field.label} <span class="mark"></span></button></th>`).join("");
         view.innerHTML = `
           <div class="page-intro">
-            <h3>${catalog.title}</h3>
             <p>${catalog.intro}</p>
           </div>
           <section class="card add-card collapsed" id="${catalog.id}-add">
@@ -2224,8 +2498,55 @@
 
     const stampingsRef = db.ref("scaleStampings");
     let stampings = [];
+    let stampListView = null;
+    let stampPageCheckSync = false;
     let stampEditId = null;
     let stampFilling = false;
+
+    const STAMP_LIST_KEYS = ["status", "tarikh", "model", "jenisAlat", "hadTerima", "senggatan", "jenama", "buatan", "noSiri", "ownerName", "ownerAlamat", "keadaan", "kodStiker", "noPelekat", "noDaftar", "fi"];
+
+    function stampFilteredRows(state) {
+      let filtered = stampings.slice();
+      if (state.dateFilter) filtered = filtered.filter((row) => row.tarikhKey === state.dateFilter);
+      const query = state.query.trim().toLowerCase();
+      if (query) {
+        filtered = filtered.filter((row) => STAMP_LIST_KEYS.some((key) => String(row[key] ?? "").toLowerCase().includes(query)));
+      }
+      return filtered;
+    }
+
+    async function setStampChecked(rows, checked) {
+      if (!rows.length) return;
+      const updates = {};
+      rows.forEach((row) => { updates[`scaleStampings/${row.id}/checked`] = checked; });
+      await db.ref().update(updates);
+    }
+
+    function updateStampPageCheck(view) {
+      const head = document.getElementById("stamp-check-page");
+      if (!head) return;
+      const visible = view.rows;
+      const checkedCount = visible.filter((row) => row.checked).length;
+      stampPageCheckSync = true;
+      head.checked = visible.length > 0 && checkedCount === visible.length;
+      head.indeterminate = checkedCount > 0 && checkedCount < visible.length;
+      stampPageCheckSync = false;
+    }
+
+    function syncStampDateFilterUi(state) {
+      const input = document.getElementById("stamp-date-filter");
+      const clearBtn = document.getElementById("stamp-date-clear");
+      const value = state.dateFilter || "";
+      if (input && input.value !== value) input.value = value;
+      clearBtn?.classList.toggle("hidden", !value);
+    }
+
+    function applyStampDateFilter(raw) {
+      const state = stateFor("stamp", "tarikhKey");
+      state.dateFilter = String(raw ?? "").trim();
+      state.page = 1;
+      renderStampings();
+    }
 
     function formatStampDate(date) {
       const day = String(date.getDate()).padStart(2, "0");
@@ -2372,14 +2693,16 @@
     function renderStampings() {
       const state = stateFor("stamp", "tarikhKey");
       stampings.forEach((row) => { row.status = stampStatus(row); });
-      const keys = ["status", "tarikh", "model", "jenisAlat", "hadTerima", "senggatan", "jenama", "buatan", "noSiri", "ownerName", "ownerAlamat", "keadaan", "kodStiker", "noPelekat", "noDaftar", "fi"];
-      const view = prepareRows(stampings, state, keys);
+      const view = prepareRows(stampings, state, STAMP_LIST_KEYS);
+      stampListView = view;
       const body = document.getElementById("stamp-table");
       const empty = document.getElementById("stamp-empty");
       body.innerHTML = "";
       empty.textContent = view.source === 0 ? "Nothing added yet." : "No matching records.";
       empty.classList.toggle("hidden", view.total > 0);
       paintListChrome("stamp", state, view);
+      updateStampPageCheck(view);
+      syncStampDateFilterUi(state);
       view.rows.forEach((row) => {
         const tr = document.createElement("tr");
         const checkCell = document.createElement("td");
@@ -2554,6 +2877,12 @@
         document.getElementById("scaleInfoToggle").setAttribute("aria-expanded", "true");
       }
       document.getElementById("pageTitle").textContent = pageTitles[id] || "TLT Weighing";
+      const stampActions = document.getElementById("topbarStampActions");
+      const onStamping = id === "stamping";
+      stampActions.classList.toggle("hidden", !onStamping);
+      stampActions.setAttribute("aria-hidden", String(!onStamping));
+      if (!onStamping) document.getElementById("stamp-gen-error").textContent = "";
+      if (id === "formDesigner") loadFormDesigner();
       if (PHONE_QUERY.matches) setSidebar(false);
     }
 
@@ -2840,6 +3169,53 @@
       renderStampings();
     });
 
+    document.getElementById("stamp-date-filter").addEventListener("change", (event) => {
+      applyStampDateFilter(event.target.value);
+    });
+
+    document.getElementById("stamp-date-clear").addEventListener("click", () => {
+      document.getElementById("stamp-date-filter").value = "";
+      applyStampDateFilter("");
+    });
+
+    document.getElementById("stamp-select-all").addEventListener("click", async () => {
+      const state = stateFor("stamp", "tarikhKey");
+      const rows = stampFilteredRows(state);
+      if (!rows.length) {
+        document.getElementById("stamp-gen-error").textContent = "No records match the current date and search filter.";
+        return;
+      }
+      try {
+        await setStampChecked(rows, true);
+        document.getElementById("stamp-gen-error").textContent = "";
+      } catch (err) {
+        document.getElementById("stamp-error").textContent = databaseMessage(err);
+      }
+    });
+
+    document.getElementById("stamp-select-none").addEventListener("click", async () => {
+      const state = stateFor("stamp", "tarikhKey");
+      const rows = stampFilteredRows(state).filter((row) => row.checked);
+      if (!rows.length) return;
+      try {
+        await setStampChecked(rows, false);
+      } catch (err) {
+        document.getElementById("stamp-error").textContent = databaseMessage(err);
+      }
+    });
+
+    document.getElementById("stamp-check-page").addEventListener("change", async (event) => {
+      if (stampPageCheckSync || !stampListView) return;
+      const checked = event.target.checked;
+      event.target.indeterminate = false;
+      try {
+        await setStampChecked(stampListView.rows, checked);
+      } catch (err) {
+        document.getElementById("stamp-error").textContent = databaseMessage(err);
+        renderStampings();
+      }
+    });
+
     document.getElementById("section-stamping").addEventListener("click", (event) => {
       const sort = event.target.closest(".sort-btn");
       if (!sort) return;
@@ -2917,6 +3293,616 @@
       renderCatalog(catalog);
     });
 
+    const FORM_CODES = ["ATE", "ATN", "ATS", "ATP", "SLL"];
+    const FORM_KINDS = ["DE", "MCM"];
+    const STAMP_FORM_FIELDS = [
+      { key: "tarikh", label: "Tarikh Penyerahan" },
+      { key: "model", label: "Model" },
+      { key: "jenisAlat", label: "Jenis Alat" },
+      { key: "hadTerima", label: "Had Terima" },
+      { key: "senggatan", label: "Senggatan" },
+      { key: "jenama", label: "Jenama" },
+      { key: "buatan", label: "Buatan" },
+      { key: "noSiri", label: "No. Siri" },
+      { key: "ownerName", label: "Pemilik" },
+      { key: "ownerAlamat", label: "Alamat" },
+      { key: "keadaan", label: "Keadaan Alat" },
+      { key: "kodStiker", label: "Kod Stiker" },
+      { key: "noPelekat", label: "No. Pelekat" },
+      { key: "noDaftar", label: "No. Daftar" },
+      { key: "fi", label: "FI (RM)" },
+      { key: "status", label: "Status" }
+    ];
+
+    const formTemplatesRef = db.ref("testFormTemplates");
+    let formTemplatesRaw = {};
+    let designerDoc = { elements: [] };
+    let designerSelectedId = null;
+    let designerDrag = null;
+
+    const PRINT_FORM_CSS = `
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; }
+      .a4-sheet {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        page-break-after: always;
+      }
+      .a4-sheet:last-child { page-break-after: auto; }
+      .pf-text { position: absolute; white-space: pre-wrap; }
+      .pf-field { position: absolute; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+      .pf-field .lbl { color: #475569; }
+      .pf-field .val { border-bottom: 1px solid #0f172a; min-width: 12mm; flex: 1; }
+      .pf-field.plain .val { border-bottom: none; }
+      .pf-check { position: absolute; display: flex; align-items: center; gap: 4px; }
+      .pf-check .box { width: 4.5mm; height: 4.5mm; border: 0.4mm solid #0f172a; flex-shrink: 0; }
+      .pf-line { position: absolute; border-bottom: 0.3mm solid #0f172a; height: 0; padding: 0; }
+      .pf-image { position: absolute; object-fit: contain; }
+    `;
+
+    const FORM_IMAGE_MAX_BYTES = 380000;
+    const FORM_IMAGE_MAX_PX = 900;
+
+    function jenisFormCode(jenisAlat) {
+      return String(jenisAlat || "").trim().slice(0, 3).toUpperCase();
+    }
+
+    function formTemplateKey(kind, code) {
+      return `${kind}:${code}`;
+    }
+
+    function defaultFormTemplate(kind, code) {
+      const fields = [
+        { y: 38, field: "ownerName", label: "Pemilik: " },
+        { y: 48, field: "ownerAlamat", label: "Alamat: " },
+        { y: 62, field: "jenisAlat", label: "Jenis Alat: " },
+        { y: 72, field: "model", label: "Model: " },
+        { y: 82, field: "hadTerima", label: "Had Terima: " },
+        { y: 92, field: "senggatan", label: "Senggatan: " },
+        { y: 102, field: "noSiri", label: "No. Siri: " },
+        { y: 112, field: "tarikh", label: "Tarikh: " }
+      ];
+      const elements = [
+        { id: newFormElId(), type: "text", text: `${kind} TEST FORM`, x: 10, y: 10, w: 190, size: 15, bold: true, align: "center" },
+        { id: newFormElId(), type: "text", text: code, x: 10, y: 22, w: 190, size: 12, bold: false, align: "center" }
+      ];
+      fields.forEach((item) => {
+        elements.push({
+          id: newFormElId(),
+          type: "field",
+          field: item.field,
+          label: item.label,
+          x: 15,
+          y: item.y,
+          w: 180,
+          size: 11,
+          underline: true
+        });
+      });
+      return { elements };
+    }
+
+    function newFormElId() {
+      return `el_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function getFormTemplate(kind, code) {
+      const stored = formTemplatesRaw[kind]?.[code];
+      if (stored?.elements?.length) return { elements: stored.elements.map((el) => ({ ...el })) };
+      return defaultFormTemplate(kind, code);
+    }
+
+    function stampFieldValue(row, key) {
+      if (key === "status") return stampStatus(row);
+      return row[key] ?? "";
+    }
+
+    function formImageSrc(el) {
+      return String(el?.src || el?.url || "").trim();
+    }
+
+    function compressLogoFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !String(file.type || "").startsWith("image/")) {
+          reject(new Error("Choose a PNG, JPEG, WebP, or GIF image."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            const scale = Math.min(1, FORM_IMAGE_MAX_PX / Math.max(w, h, 1));
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            let quality = 0.88;
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const maxEncoded = FORM_IMAGE_MAX_BYTES * 1.4;
+            while (dataUrl.length > maxEncoded && quality > 0.35) {
+              quality -= 0.08;
+              dataUrl = canvas.toDataURL("image/jpeg", quality);
+            }
+            if (dataUrl.length > maxEncoded) {
+              reject(new Error("Logo is still too large after compression. Use a smaller file."));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          img.onerror = () => reject(new Error("Could not read that image."));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Could not read that file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPrintElement(el, row) {
+      const size = Number(el.size) || 11;
+      const weight = el.bold ? "700" : "400";
+      const align = el.align || "left";
+      const x = Number(el.x) || 0;
+      const y = Number(el.y) || 0;
+      const w = Number(el.w) || 50;
+      const underlineCss = el.underline ? "text-decoration:underline;text-underline-offset:0.6mm;" : "";
+      const style = `left:${x}mm;top:${y}mm;width:${w}mm;font-size:${size}pt;font-weight:${weight};text-align:${align};${underlineCss}`;
+      if (el.type === "text") {
+        const text = escapeHtml(el.text || "");
+        return `<div class="pf-text" style="${style}">${text}</div>`;
+      }
+      if (el.type === "field") {
+        const val = escapeHtml(String(stampFieldValue(row, el.field)));
+        const lbl = escapeHtml(el.label || "");
+        const plain = el.underline === false ? " plain" : "";
+        return `<div class="pf-field${plain}" style="${style}"><span class="lbl">${lbl}</span><span class="val">${val}</span></div>`;
+      }
+      if (el.type === "checkbox") {
+        const label = escapeHtml(el.text || "");
+        return `<div class="pf-check" style="${style}font-size:${size}pt;"><span class="box"></span><span>${label}</span></div>`;
+      }
+      if (el.type === "line") {
+        return `<div class="pf-line" style="left:${x}mm;top:${y}mm;width:${w}mm;"></div>`;
+      }
+      if (el.type === "image") {
+        const src = formImageSrc(el);
+        const imgH = Number(el.h) || 20;
+        const fit = el.fit || "contain";
+        if (!src) {
+          return `<div class="pf-text" style="left:${x}mm;top:${y}mm;width:${w}mm;font-size:9pt;color:#94a3b8;">[Logo]</div>`;
+        }
+        return `<img class="pf-image" src="${escapeHtml(src)}" alt="" style="left:${x}mm;top:${y}mm;width:${w}mm;height:${imgH}mm;object-fit:${escapeHtml(fit)};">`;
+      }
+      return "";
+    }
+
+    function renderFormSheet(kind, code, row, forPrint) {
+      const tpl = getFormTemplate(kind, code);
+      const inner = tpl.elements.map((el) => renderPrintElement(el, row)).join("");
+      return `<section class="a4-sheet" data-kind="${escapeHtml(kind)}" data-code="${escapeHtml(code)}">${inner}</section>`;
+    }
+
+    function openPrintWindow(sheetsHtml, title) {
+      const html = `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>${PRINT_FORM_CSS}</style></head><body>${sheetsHtml}</body></html>`;
+      const win = window.open("", "_blank");
+      if (!win) {
+        return "Pop-up blocked. Allow pop-ups for this site to print forms.";
+      }
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+      win.onload = () => {
+        win.focus();
+        win.print();
+      };
+      return "";
+    }
+
+    function generateStampForms(kind) {
+      const error = document.getElementById("stamp-gen-error");
+      error.textContent = "";
+      const selected = stampings.filter((row) => row.checked);
+      if (!selected.length) {
+        error.textContent = "Tick at least one row in the list.";
+        return;
+      }
+      const sheets = [];
+      const problems = [];
+      selected.forEach((row) => {
+        const code = jenisFormCode(row.jenisAlat);
+        if (!FORM_CODES.includes(code)) {
+          problems.push(`${row.model || row.id}: Jenis Alat must start with ${FORM_CODES.join(", ")} (got “${code || "?"}”).`);
+          return;
+        }
+        sheets.push(renderFormSheet(kind, code, row, true));
+      });
+      if (!sheets.length) {
+        error.textContent = problems.join(" ");
+        return;
+      }
+      if (problems.length) error.textContent = problems.join(" ");
+      const msg = openPrintWindow(sheets.join(""), `${kind} forms`);
+      if (msg) error.textContent = msg;
+    }
+
+    function currentDesignerKindCode() {
+      return {
+        kind: document.getElementById("form-kind").value,
+        code: document.getElementById("form-code").value
+      };
+    }
+
+    function loadFormDesigner() {
+      const { kind, code } = currentDesignerKindCode();
+      designerDoc = getFormTemplate(kind, code);
+      designerSelectedId = null;
+      paintFormInspector();
+      paintFormCanvas();
+    }
+
+    function designerElementById(id) {
+      return designerDoc.elements.find((el) => el.id === id);
+    }
+
+    function paintFormCanvas() {
+      const canvas = document.getElementById("form-canvas");
+      canvas.innerHTML = "";
+      designerDoc.elements.forEach((el) => {
+        const node = document.createElement("div");
+        node.className = "form-el";
+        node.dataset.id = el.id;
+        if (el.id === designerSelectedId) node.classList.add("selected");
+        const x = Number(el.x) || 0;
+        const y = Number(el.y) || 0;
+        const w = Number(el.w) || 40;
+        const size = Number(el.size) || 11;
+        node.style.left = `${x}mm`;
+        node.style.top = `${y}mm`;
+        node.style.width = `${w}mm`;
+        if (el.type === "image") {
+          node.style.height = `${Number(el.h) || 20}mm`;
+        } else {
+          node.style.fontSize = `${size}pt`;
+          node.style.fontWeight = el.bold ? "700" : "400";
+          node.style.textAlign = el.align || "left";
+        }
+
+        if (el.type === "text") {
+          node.classList.add("form-el-text");
+          node.textContent = el.text || "Text";
+          if (el.underline) node.style.textDecoration = "underline";
+        } else if (el.type === "field") {
+          node.classList.add("form-el-field");
+          if (el.underline === false) node.classList.add("no-underline");
+          const label = document.createElement("span");
+          label.className = "form-el-label";
+          label.textContent = el.label || "";
+          const value = document.createElement("span");
+          value.className = "form-el-value";
+          const fieldMeta = STAMP_FORM_FIELDS.find((f) => f.key === el.field);
+          value.textContent = fieldMeta ? `{${fieldMeta.label}}` : `{${el.field || "field"}}`;
+          node.append(label, value);
+        } else if (el.type === "checkbox") {
+          node.classList.add("form-el-checkbox");
+          const box = document.createElement("span");
+          box.className = "box";
+          const text = document.createElement("span");
+          text.textContent = el.text || "";
+          node.append(box, text);
+        } else if (el.type === "line") {
+          node.classList.add("form-el-line");
+        } else if (el.type === "image") {
+          node.classList.add("form-el-image");
+          const src = formImageSrc(el);
+          if (src) {
+            const img = document.createElement("img");
+            img.alt = "";
+            img.src = src;
+            node.appendChild(img);
+          } else {
+            const ph = document.createElement("span");
+            ph.className = "img-ph";
+            ph.textContent = "Logo";
+            node.appendChild(ph);
+          }
+        }
+
+        node.addEventListener("pointerdown", (event) => {
+          if (event.button !== 0) return;
+          event.preventDefault();
+          selectDesignerElement(el.id);
+          const rect = canvas.getBoundingClientRect();
+          const mmPerPxX = 210 / rect.width;
+          const mmPerPxY = 297 / rect.height;
+          designerDrag = {
+            id: el.id,
+            startX: event.clientX,
+            startY: event.clientY,
+            origX: x,
+            origY: y,
+            mmPerPxX,
+            mmPerPxY,
+            pointerId: event.pointerId
+          };
+          node.setPointerCapture(event.pointerId);
+        });
+        node.addEventListener("pointermove", (event) => {
+          if (!designerDrag || designerDrag.id !== el.id) return;
+          const dx = (event.clientX - designerDrag.startX) * designerDrag.mmPerPxX;
+          const dy = (event.clientY - designerDrag.startY) * designerDrag.mmPerPxY;
+          const target = designerElementById(el.id);
+          if (!target) return;
+          target.x = Math.max(0, Math.min(210 - 5, designerDrag.origX + dx));
+          target.y = Math.max(0, Math.min(297 - 5, designerDrag.origY + dy));
+          node.style.left = `${target.x}mm`;
+          node.style.top = `${target.y}mm`;
+          syncInspectorPosition(target);
+        });
+        node.addEventListener("pointerup", (event) => {
+          if (designerDrag?.id === el.id) designerDrag = null;
+          try { node.releasePointerCapture(event.pointerId); } catch (_) { /* noop */ }
+        });
+        node.addEventListener("click", (event) => {
+          event.stopPropagation();
+          selectDesignerElement(el.id);
+        });
+        canvas.appendChild(node);
+      });
+    }
+
+    function selectDesignerElement(id) {
+      designerSelectedId = id;
+      paintFormCanvas();
+      paintFormInspector();
+    }
+
+    function syncInspectorPosition(el) {
+      const xInput = document.getElementById("insp-x");
+      const yInput = document.getElementById("insp-y");
+      if (xInput) xInput.value = Number(el.x).toFixed(1);
+      if (yInput) yInput.value = Number(el.y).toFixed(1);
+    }
+
+    function paintFormInspector() {
+      const empty = document.getElementById("form-inspector-empty");
+      const wrap = document.getElementById("form-inspector-fields");
+      const el = designerSelectedId ? designerElementById(designerSelectedId) : null;
+      if (!el) {
+        empty.classList.remove("hidden");
+        wrap.classList.add("hidden");
+        wrap.innerHTML = "";
+        return;
+      }
+      empty.classList.add("hidden");
+      wrap.classList.remove("hidden");
+      const fieldOptions = STAMP_FORM_FIELDS.map((f) => `<option value="${f.key}"${f.key === el.field ? " selected" : ""}>${escapeHtml(f.label)}</option>`).join("");
+      let typeFields = "";
+      if (el.type === "text") {
+        typeFields = `
+          <div class="field"><label for="insp-text">Text</label><textarea id="insp-text" rows="5">${escapeHtml(el.text || "")}</textarea></div>
+          <p class="field-note" style="margin:-4px 0 8px;">Press Enter for a new line.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:4px;">
+            <label><input id="insp-bold" type="checkbox"${el.bold ? " checked" : ""}> Bold</label>
+            <label><input id="insp-text-underline" type="checkbox"${el.underline ? " checked" : ""}> Underline</label>
+          </div>
+          <div class="field"><label for="insp-align">Align</label>
+            <select id="insp-align"><option value="left"${el.align === "left" || !el.align ? " selected" : ""}>Left</option><option value="center"${el.align === "center" ? " selected" : ""}>Center</option><option value="right"${el.align === "right" ? " selected" : ""}>Right</option></select>
+          </div>`;
+      } else if (el.type === "field") {
+        typeFields = `
+          <div class="field"><label for="insp-field">Data</label><select id="insp-field">${fieldOptions}</select></div>
+          <div class="field"><label for="insp-label">Label prefix</label><input id="insp-label" value="${escapeHtml(el.label || "")}"></div>
+          <label><input id="insp-underline" type="checkbox"${el.underline !== false ? " checked" : ""}> Underline value</label>`;
+      } else if (el.type === "checkbox") {
+        typeFields = `<div class="field"><label for="insp-text">Label beside box</label><input id="insp-text" value="${escapeHtml(el.text || "")}"></div>`;
+      } else if (el.type === "image") {
+        typeFields = `
+          <div class="field"><label for="insp-url">Image URL (optional)</label><input id="insp-url" type="url" placeholder="https://..." value="${escapeHtml(el.url || "")}"></div>
+          <div class="field"><label for="insp-file">Upload logo</label><input id="insp-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+          <p class="field-note" style="margin:0 0 8px;">Upload is compressed and stored with the template (good for GitHub Pages). Or use a public image URL.</p>
+          <button id="insp-clear-img" type="button" class="cancel-btn" style="width:100%;margin-bottom:4px;">Clear image</button>`;
+      }
+      const sizeOrHeight = el.type === "image"
+        ? `<div class="field"><label for="insp-h">Height (mm)</label><input id="insp-h" type="number" step="1" value="${Number(el.h) || 20}"></div>`
+        : `<div class="field"><label for="insp-size">Font (pt)</label><input id="insp-size" type="number" step="1" value="${Number(el.size) || 11}"></div>`;
+      wrap.innerHTML = `
+        <p style="margin:0 0 8px;color:var(--muted);text-transform:capitalize;">${escapeHtml(el.type)}</p>
+        <div class="mini-grid">
+          <div class="field"><label for="insp-x">X (mm)</label><input id="insp-x" type="number" step="0.5" value="${Number(el.x) || 0}"></div>
+          <div class="field"><label for="insp-y">Y (mm)</label><input id="insp-y" type="number" step="0.5" value="${Number(el.y) || 0}"></div>
+        </div>
+        <div class="mini-grid">
+          <div class="field"><label for="insp-w">Width (mm)</label><input id="insp-w" type="number" step="1" value="${Number(el.w) || 40}"></div>
+          ${sizeOrHeight}
+        </div>
+        ${typeFields}
+        <button id="insp-delete" type="button" class="danger-btn" style="margin-top:10px;width:100%;">Remove</button>`;
+
+      const apply = () => {
+        const target = designerElementById(el.id);
+        if (!target) return;
+        target.x = Number(document.getElementById("insp-x").value) || 0;
+        target.y = Number(document.getElementById("insp-y").value) || 0;
+        target.w = Number(document.getElementById("insp-w").value) || 40;
+        if (target.type === "image") {
+          target.h = Number(document.getElementById("insp-h").value) || 20;
+          const urlInput = document.getElementById("insp-url");
+          target.url = urlInput ? urlInput.value.trim() : "";
+          if (target.url) target.src = "";
+        } else {
+          target.size = Number(document.getElementById("insp-size").value) || 11;
+        }
+        if (target.type === "text") {
+          target.text = document.getElementById("insp-text").value;
+          target.bold = document.getElementById("insp-bold").checked;
+          target.underline = document.getElementById("insp-text-underline").checked;
+          target.align = document.getElementById("insp-align").value;
+        } else if (target.type === "field") {
+          target.field = document.getElementById("insp-field").value;
+          target.label = document.getElementById("insp-label").value;
+          target.underline = document.getElementById("insp-underline").checked;
+        } else if (target.type === "checkbox") {
+          target.text = document.getElementById("insp-text").value;
+        }
+        paintFormCanvas();
+      };
+
+      wrap.querySelectorAll("input, select, textarea").forEach((input) => {
+        if (input.id === "insp-file") return;
+        input.addEventListener("change", apply);
+        input.addEventListener("input", apply);
+      });
+      const textArea = document.getElementById("insp-text");
+      if (textArea && el.type === "text") {
+        textArea.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") event.stopPropagation();
+        });
+      }
+      const fileInput = document.getElementById("insp-file");
+      if (fileInput) {
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files?.[0];
+          if (!file) return;
+          const errEl = document.getElementById("form-design-error");
+          errEl.textContent = "";
+          try {
+            const dataUrl = await compressLogoFile(file);
+            const target = designerElementById(el.id);
+            if (!target) return;
+            target.src = dataUrl;
+            target.url = "";
+            const urlInput = document.getElementById("insp-url");
+            if (urlInput) urlInput.value = "";
+            paintFormCanvas();
+          } catch (err) {
+            errEl.textContent = err.message || "Could not use that image.";
+          } finally {
+            fileInput.value = "";
+          }
+        });
+      }
+      const clearImg = document.getElementById("insp-clear-img");
+      if (clearImg) {
+        clearImg.addEventListener("click", () => {
+          const target = designerElementById(el.id);
+          if (!target) return;
+          target.src = "";
+          target.url = "";
+          const urlInput = document.getElementById("insp-url");
+          if (urlInput) urlInput.value = "";
+          apply();
+        });
+      }
+      document.getElementById("insp-delete").addEventListener("click", () => {
+        designerDoc.elements = designerDoc.elements.filter((item) => item.id !== el.id);
+        designerSelectedId = null;
+        paintFormInspector();
+        paintFormCanvas();
+      });
+    }
+
+    function addDesignerElement(type) {
+      const base = { id: newFormElId(), type, x: 15, y: 30 + designerDoc.elements.length * 8, w: type === "line" ? 80 : 100, size: 11 };
+      if (type === "text") Object.assign(base, { text: "Title", bold: true, align: "center", w: 180, x: 15, y: 12 });
+      if (type === "field") Object.assign(base, { field: "model", label: "Model: ", underline: true });
+      if (type === "checkbox") Object.assign(base, { text: "" });
+      if (type === "line") Object.assign(base, { y: 50, w: 120 });
+      if (type === "image") Object.assign(base, { x: 12, y: 8, w: 38, h: 18, src: "", url: "", fit: "contain" });
+      designerDoc.elements.push(base);
+      designerSelectedId = base.id;
+      paintFormInspector();
+      paintFormCanvas();
+    }
+
+    function sampleStampRow() {
+      const row = stampings[0];
+      if (row) return { ...row, status: stampStatus(row) };
+      return {
+        tarikh: "11/12/2026",
+        model: "FG-60KAL",
+        jenisAlat: "ATE — Example",
+        hadTerima: "60 kg",
+        senggatan: "10 g",
+        jenama: "A&D",
+        buatan: "Japan",
+        noSiri: "N/A",
+        ownerName: "Sample Pemilik",
+        ownerAlamat: "Sample alamat",
+        keadaan: "Baru",
+        kodStiker: "",
+        noPelekat: "",
+        noDaftar: "",
+        fi: "",
+        status: "Pending"
+      };
+    }
+
+    async function saveFormTemplate() {
+      const notice = document.getElementById("form-design-notice");
+      const error = document.getElementById("form-design-error");
+      notice.classList.add("hidden");
+      error.textContent = "";
+      const { kind, code } = currentDesignerKindCode();
+      const saveBtn = document.getElementById("form-save");
+      saveBtn.disabled = true;
+      try {
+        await formTemplatesRef.child(kind).child(code).set({
+          elements: designerDoc.elements,
+          updatedAt: Date.now()
+        });
+        notice.textContent = `Saved ${kind} / ${code}.`;
+        notice.classList.remove("hidden");
+      } catch (err) {
+        error.textContent = databaseMessage(err);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    function bindFormTemplates() {
+      formTemplatesRef.on("value", (snap) => {
+        formTemplatesRaw = snap.val() || {};
+      }, (err) => {
+        document.getElementById("form-design-error").textContent = databaseMessage(err);
+      });
+    }
+
+    document.getElementById("genDE").addEventListener("click", () => generateStampForms("DE"));
+    document.getElementById("genMCM").addEventListener("click", () => generateStampForms("MCM"));
+
+    document.getElementById("form-kind").addEventListener("change", loadFormDesigner);
+    document.getElementById("form-code").addEventListener("change", loadFormDesigner);
+
+    document.getElementById("form-canvas").addEventListener("click", () => {
+      designerSelectedId = null;
+      paintFormInspector();
+      paintFormCanvas();
+    });
+
+    document.querySelector("#section-formDesigner .form-design-toolbar").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-add-el]");
+      if (!btn) return;
+      addDesignerElement(btn.dataset.addEl);
+    });
+
+    document.getElementById("form-save").addEventListener("click", saveFormTemplate);
+
+    document.getElementById("form-preview").addEventListener("click", () => {
+      const { kind, code } = currentDesignerKindCode();
+      const sheet = renderFormSheet(kind, code, sampleStampRow(), true);
+      const msg = openPrintWindow(sheet, `Preview ${kind} ${code}`);
+      if (msg) document.getElementById("form-design-error").textContent = msg;
+    });
+
     async function start() {
       bindChooseCombos();
       const error = document.getElementById("loginError");
@@ -2942,6 +3928,7 @@
       bindCatalogs();
       bindModels();
       bindStampings();
+      bindFormTemplates();
 
       usersRef.on("value", (snap) => {
         users = recordsFromSnap(snap);
