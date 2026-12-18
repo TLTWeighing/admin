@@ -321,6 +321,19 @@
 
     .ghost-btn:hover { background: rgba(255, 255, 255, 0.14); }
 
+    .sidebar-foot .ghost-btn + .ghost-btn {
+      margin-top: 8px;
+    }
+
+    .sidebar-foot .ghost-btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .sidebar-foot .ghost-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
     .backdrop {
       position: fixed;
       inset: 0;
@@ -1267,6 +1280,7 @@
       </nav>
       <div class="sidebar-foot">
         <div class="who">Signed in as<strong id="currentUser">Admin</strong></div>
+        <button id="changePasswordBtn" class="ghost-btn ghost-btn-secondary" type="button">Change password</button>
         <button id="logoutBtn" class="ghost-btn" type="button">Log out</button>
       </div>
     </aside>
@@ -1845,6 +1859,31 @@
     </div>
   </div>
 
+  <div id="changePasswordModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="changePasswordTitle">
+    <form id="changePasswordForm" class="modal-card">
+      <h3 id="changePasswordTitle">Change password</h3>
+      <p class="field-note" style="margin:0 0 14px;">Enter your current password, then choose a new one (min. 4 characters).</p>
+      <div class="field">
+        <label for="changePassCurrent">Current password</label>
+        <input id="changePassCurrent" name="current" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="field">
+        <label for="changePassNew">New password</label>
+        <input id="changePassNew" name="new" type="password" autocomplete="new-password" required minlength="4">
+      </div>
+      <div class="field">
+        <label for="changePassConfirm">Confirm new password</label>
+        <input id="changePassConfirm" name="confirm" type="password" autocomplete="new-password" required minlength="4">
+      </div>
+      <p id="changePasswordNotice" class="notice hidden" role="status"></p>
+      <p id="changePasswordError" class="form-error" role="alert"></p>
+      <div class="form-actions" style="justify-content:flex-end;">
+        <button id="changePasswordCancel" class="cancel-btn" type="button">Cancel</button>
+        <button id="changePasswordSave" class="primary-btn" type="submit">Update password</button>
+      </div>
+    </form>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-database-compat.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -2287,6 +2326,69 @@
 
     backdrop.addEventListener("click", () => {
       if (PHONE_QUERY.matches) setSidebar(false);
+    });
+
+    function openChangePasswordModal() {
+      const modal = document.getElementById("changePasswordModal");
+      document.getElementById("changePasswordForm").reset();
+      document.getElementById("changePasswordError").textContent = "";
+      document.getElementById("changePasswordNotice").classList.add("hidden");
+      modal.classList.remove("hidden");
+      document.getElementById("changePassCurrent").focus();
+    }
+
+    function closeChangePasswordModal() {
+      document.getElementById("changePasswordModal").classList.add("hidden");
+    }
+
+    document.getElementById("changePasswordBtn").addEventListener("click", openChangePasswordModal);
+
+    document.getElementById("changePasswordCancel").addEventListener("click", closeChangePasswordModal);
+
+    document.getElementById("changePasswordModal").addEventListener("click", (event) => {
+      if (event.target.id === "changePasswordModal") closeChangePasswordModal();
+    });
+
+    document.getElementById("changePasswordForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const errorEl = document.getElementById("changePasswordError");
+      const noticeEl = document.getElementById("changePasswordNotice");
+      const saveBtn = document.getElementById("changePasswordSave");
+      noticeEl.classList.add("hidden");
+      errorEl.textContent = "";
+      const user = signedInUser();
+      if (!user) {
+        errorEl.textContent = "You are not signed in.";
+        return;
+      }
+      const current = document.getElementById("changePassCurrent").value;
+      const newPass = document.getElementById("changePassNew").value;
+      const confirm = document.getElementById("changePassConfirm").value;
+      if (newPass.length < 4) {
+        errorEl.textContent = "New password must be at least 4 characters.";
+        return;
+      }
+      if (newPass !== confirm) {
+        errorEl.textContent = "New password and confirmation do not match.";
+        return;
+      }
+      saveBtn.disabled = true;
+      try {
+        const currentHash = await hashPassword(current);
+        if (currentHash !== user.passwordHash) {
+          errorEl.textContent = "Current password is incorrect.";
+          return;
+        }
+        await db.ref(`users/${user.id}`).update({ passwordHash: await hashPassword(newPass) });
+        document.getElementById("changePasswordForm").reset();
+        noticeEl.textContent = "Password updated.";
+        noticeEl.classList.remove("hidden");
+        setTimeout(closeChangePasswordModal, 1200);
+      } catch (err) {
+        errorEl.textContent = databaseMessage(err);
+      } finally {
+        saveBtn.disabled = false;
+      }
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
