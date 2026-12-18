@@ -370,14 +370,94 @@
     .topbar-stamp {
       display: flex;
       flex-shrink: 0;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       margin-left: auto;
     }
 
-    .topbar-stamp .gen-btn {
-      min-width: 72px;
-      padding: 8px 16px;
-      font-size: 14px;
+    .stamp-form-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: #eef2f6;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+
+    .stamp-form-divider {
+      width: 1px;
+      height: 18px;
+      margin: 0 4px;
+      background: var(--line);
+      flex-shrink: 0;
+    }
+
+    .stamp-toolbar-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      padding: 7px 11px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stamp-toolbar-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .stamp-toolbar-import {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 7px 13px;
+      border-radius: 9px;
+    }
+
+    .stamp-toolbar-import:hover {
+      background: #f8fafc;
+      border-color: #cfd8e3;
+    }
+
+    .stamp-form-btn {
+      box-sizing: border-box;
+      flex: 0 0 46px;
+      width: 46px;
+      min-width: 46px;
+      padding: 8px 4px;
+      text-align: center;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
+    }
+
+    .stamp-form-btn:hover {
+      background: #fff;
+      border-color: #c5d0dc;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .stamp-form-btn:active {
+      transform: translateY(0.5px);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .stamp-form-schedule {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .stamp-form-schedule:hover {
+      color: #0f766e;
     }
 
     .content {
@@ -573,6 +653,119 @@
       font-weight: 700;
     }
 
+    .dash-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .dash-stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+    }
+
+    .dash-stat strong {
+      display: block;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .dash-stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .dash-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dash-tab {
+      border: 1px solid var(--line);
+      background: #f3f6fa;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .dash-tab.active {
+      background: #0f766e;
+      border-color: #14b8a6;
+      color: white;
+    }
+
+    .dash-subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dash-company-row {
+      cursor: pointer;
+    }
+
+    .dash-company-row:hover td {
+      background: #f8fafc;
+    }
+
+    .dash-company-detail td {
+      background: #f8fafc;
+      padding: 0;
+    }
+
+    .dash-company-detail table {
+      margin: 0;
+    }
+
+    .dash-period-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .dash-period-picks label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-weight: 650;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .dash-period-picks input[type="date"] {
+      width: auto;
+      padding: 8px 10px;
+    }
+
+    .dash-badge-expired {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fff1f2;
+      color: #be123c;
+    }
+
+    @media (max-width: 900px) {
+      .dash-stats { grid-template-columns: 1fr; }
+    }
+
     th.check-col .head-check {
       position: relative;
       inset: auto;
@@ -723,7 +916,6 @@
     }
 
     .modal-card {
-      width: min(420px, 100%);
       background: var(--surface);
       border-radius: 16px;
       padding: 24px;
@@ -747,6 +939,71 @@
     }
 
     .confirm-delete:hover { background: #912018; }
+
+    .modal-card.import-modal {
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 22px;
+    }
+
+    .import-modal-body {
+      overflow: auto;
+      flex: 1;
+      margin: 12px 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .import-modal-body table {
+      font-size: 13px;
+    }
+
+    .import-modal-body th,
+    .import-modal-body td {
+      padding: 8px 8px;
+      vertical-align: top;
+      white-space: normal;
+    }
+
+    .import-modal-body input,
+    .import-modal-body textarea {
+      width: 100%;
+      min-width: 88px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    .import-modal-body textarea {
+      min-height: 52px;
+      resize: vertical;
+    }
+
+    .import-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .import-summary strong { color: var(--ink); }
+
+    .import-warn {
+      color: #9a6700;
+      font-weight: 650;
+    }
+
+    .import-bad {
+      color: var(--danger);
+      font-weight: 650;
+    }
+
+    .import-modal-body input.import-jenis-unknown,
+    .import-modal-body textarea.import-jenis-unknown {
+      border: 2px solid var(--danger);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger) 22%, transparent);
+    }
 
     .edit-btn {
       background: var(--accent-soft);
@@ -776,19 +1033,6 @@
       color: var(--muted);
       padding: 8px 0 0;
     }
-
-    .gen-btn {
-      min-width: 88px;
-      padding: 10px 18px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      background: #0f766e;
-      color: white;
-      border-radius: 10px;
-    }
-
-    .gen-btn:hover { background: var(--accent-strong); }
-    .gen-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .form-design-layout {
       display: grid;
@@ -843,6 +1087,11 @@
       background: white;
       box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
       flex-shrink: 0;
+    }
+
+    .a4-canvas.a4-landscape {
+      width: 297mm;
+      height: 210mm;
     }
 
     .form-el {
@@ -996,7 +1245,8 @@
         </div>
       </div>
       <nav class="nav">
-        <button class="nav-btn active" type="button" data-section="stamping" data-access="stamping">Scale Stamping</button>
+        <button class="nav-btn active" type="button" data-section="dashboard" data-access="dashboard">Dashboard</button>
+        <button class="nav-btn" type="button" data-section="stamping" data-access="stamping">Scale Stamping</button>
         <button class="nav-btn" type="button" data-section="model" data-access="model">Scale Model</button>
         <div class="nav-group" id="scaleInfoGroup" data-access="scaleInfo">
           <button id="scaleInfoToggle" class="nav-btn" type="button" aria-expanded="false">
@@ -1029,14 +1279,125 @@
             <path d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
         </button>
-        <h2 id="pageTitle">Scale Stamping</h2>
-        <div id="topbarStampActions" class="topbar-stamp">
-          <button id="genDE" class="gen-btn" type="button" title="Generate DE test form for ticked rows">DE</button>
-          <button id="genMCM" class="gen-btn" type="button" title="Generate MCM test form for ticked rows">MCM</button>
+        <h2 id="pageTitle">Dashboard</h2>
+        <div id="topbarStampActions" class="topbar-stamp hidden">
+          <button id="stampImportOpen" class="stamp-toolbar-btn stamp-toolbar-import" type="button" title="Import stamping records from Excel">Import</button>
+          <div class="stamp-form-group" role="group" aria-label="Generate forms">
+            <button id="genDE" class="stamp-toolbar-btn stamp-form-btn" type="button" title="DE test form (ticked rows)">DE</button>
+            <button id="genMCM" class="stamp-toolbar-btn stamp-form-btn" type="button" title="MCM test form (ticked rows)">MCM</button>
+            <span class="stamp-form-divider" aria-hidden="true"></span>
+            <button id="genSchedule6" class="stamp-toolbar-btn stamp-form-btn stamp-form-schedule" type="button" title="Schedule 6 — landscape A4, one form per row">S6</button>
+            <button id="genSchedule7" class="stamp-toolbar-btn stamp-form-btn stamp-form-schedule" type="button" title="Schedule 7 — landscape A4, one form per row">S7</button>
+          </div>
         </div>
       </header>
 
       <main class="content">
+        <div id="section-dashboard" class="view">
+          <div class="page-intro">
+            <p>One physical scale = same company, Jenis Alat, and No. Siri. Renewals are grouped; expiry uses only the latest Tarikh (license is one year).</p>
+          </div>
+          <div class="dash-stats">
+            <div class="dash-stat"><strong id="dash-stat-stamps">0</strong><span>Scale Stamping records</span></div>
+            <div class="dash-stat"><strong id="dash-stat-jenis">0</strong><span>Jenis Alat types</span></div>
+            <div class="dash-stat"><strong id="dash-stat-scales">0</strong><span>Unique scales (latest)</span></div>
+          </div>
+          <section class="card">
+            <div class="list-head">
+              <h4>Top companies by records</h4>
+              <label class="page-size">
+                Show
+                <select id="dash-top-size" aria-label="Top companies count">
+                  <option value="10" selected>10</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Company</th>
+                    <th>Records</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-top-table"></tbody>
+              </table>
+            </div>
+            <p id="dash-top-empty" class="empty hidden">No stamping records yet.</p>
+          </section>
+          <div id="dash-main-tabs" class="dash-tabs" role="tablist" aria-label="Dashboard views">
+            <button class="dash-tab active" type="button" data-dash-tab="expired">Recent Expired</button>
+            <button class="dash-tab" type="button" data-dash-tab="company">By Company</button>
+            <button class="dash-tab" type="button" data-dash-tab="period">By Date Period</button>
+          </div>
+          <section id="dash-panel-expired" class="card dash-panel">
+            <div id="dash-expired-tabs" class="dash-subtabs">
+              <button class="dash-tab active" type="button" data-expired-mode="date">By latest date</button>
+              <button class="dash-tab" type="button" data-expired-mode="company">By company</button>
+            </div>
+            <div id="dash-expired-by-date">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Latest Tarikh</th>
+                      <th>Company</th>
+                      <th>Jenis Alat</th>
+                      <th>No. Siri</th>
+                      <th>Model</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-expired-date-table"></tbody>
+                </table>
+              </div>
+              <p id="dash-expired-date-empty" class="empty hidden">No expired scales (by latest Tarikh).</p>
+            </div>
+            <div id="dash-expired-by-company" class="hidden"></div>
+          </section>
+          <section id="dash-panel-company" class="card dash-panel hidden">
+            <p class="field-note" style="margin:0 0 12px;">Click a company to see its scales (latest record per scale only).</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>Scales</th>
+                    <th>Expired</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-company-table"></tbody>
+              </table>
+            </div>
+            <p id="dash-company-empty" class="empty hidden">No companies yet.</p>
+          </section>
+          <section id="dash-panel-period" class="card dash-panel hidden">
+            <div class="dash-period-picks">
+              <label>From <input id="dash-period-from" type="date" aria-label="Period from"></label>
+              <label>To <input id="dash-period-to" type="date" aria-label="Period to"></label>
+              <button id="dash-period-apply" class="cancel-btn stamp-mini-btn" type="button">Apply</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tarikh</th>
+                    <th>Company</th>
+                    <th>Jenis Alat</th>
+                    <th>No. Siri</th>
+                    <th>Model</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-period-table"></tbody>
+              </table>
+            </div>
+            <p id="dash-period-empty" class="empty">Choose a date range to list stamping records.</p>
+          </section>
+        </div>
+
         <div id="section-users" class="view hidden">
         <div class="page-intro">
           <p>Add a user and choose which sections they can open.</p>
@@ -1063,8 +1424,9 @@
               <div class="field span-2">
                 <label id="accessLabel">Access</label>
                 <div class="access-list" role="group" aria-labelledby="accessLabel">
+                  <label><input type="checkbox" data-access-key="dashboard"> Dashboard</label>
                   <label><input type="checkbox" data-access-key="stamping"> Scale Stamping</label>
-                  <label><input type="checkbox" data-access-key="forms"> Forms Setup (DE / MCM design)</label>
+                  <label><input type="checkbox" data-access-key="forms"> Forms Setup (DE / MCM / Schedule 6 &amp; 7)</label>
                   <label><input type="checkbox" data-access-key="model"> Scale Model</label>
                   <label><input type="checkbox" data-access-key="scaleInfo"> Scale Info</label>
                   <label><input type="checkbox" data-access-key="owner"> Owner / Pemilik</label>
@@ -1118,7 +1480,7 @@
         </section>
         </div>
 
-        <div id="section-stamping" class="view">
+        <div id="section-stamping" class="view hidden">
           <div class="page-intro">
             <p>Add a stamping record. Key in a registered model and Had Terima to fill Jenis Alat, Senggatan, and Jenama.</p>
           </div>
@@ -1390,12 +1752,17 @@
 
         <div id="section-formDesigner" class="view hidden">
           <div class="page-intro">
-            <p>Design one A4 page per form type. Place labels, data fields, checkboxes, lines, and logos. Saved templates are used when you generate DE or MCM from Scale Stamping.</p>
+            <p>Design one A4 page per form type (portrait for DE / MCM by Jenis code; landscape for Schedule 6 / 7 — one template each). Saved templates are used when you generate forms from Scale Stamping.</p>
           </div>
           <section class="card">
             <div class="form-design-picks">
-              <label>Form <select id="form-kind"><option value="DE">DE</option><option value="MCM">MCM</option></select></label>
-              <label>Jenis code <select id="form-code">
+              <label>Form <select id="form-kind">
+                <option value="DE">DE</option>
+                <option value="MCM">MCM</option>
+                <option value="SCHEDULE6">Schedule 6</option>
+                <option value="SCHEDULE7">Schedule 7</option>
+              </select></label>
+              <label id="form-code-wrap">Jenis code <select id="form-code">
                 <option value="ATE">ATE</option>
                 <option value="ATN">ATN</option>
                 <option value="ATS">ATS</option>
@@ -1432,6 +1799,41 @@
     </div>
   </div>
 
+  <div id="importStartModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="importStartTitle">
+    <div class="modal-card">
+      <h3 id="importStartTitle">Import Excel</h3>
+      <p>Download the example Excel layout, or use your WPS <strong>Borang Daftar</strong> saved as <strong>.docx</strong> (table format). Older <strong>.doc</strong> files must be saved as .docx first.</p>
+      <div class="form-actions" style="flex-direction:column;align-items:stretch;gap:10px;">
+        <button id="stampImportExample" class="cancel-btn" type="button">Example Import Excel</button>
+        <label class="primary-btn" style="text-align:center;cursor:pointer;margin:0;">
+          Choose Excel or Word (.docx)
+          <input id="stampImportFile" type="file" accept=".xlsx,.xls,.csv,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+        </label>
+        <button id="importStartCancel" class="cancel-btn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="importModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal-card import-modal">
+      <h3 id="importTitle">Confirm Excel import</h3>
+      <p id="importIntro">Review rows before saving. Missing Scale Model matches can be filled below; new owners and catalog items will be created automatically.</p>
+      <div id="importSummary" class="import-summary"></div>
+      <p id="importNote" class="field-note" style="margin:10px 0 0;">No.Rujukan → No. Pelekat. No.Sijil → No. Daftar. No.Siri blank/“-” → N/A. Keadaan Alat empty → Baru.</p>
+      <div class="import-modal-body table-wrap">
+        <table>
+          <thead id="importHead"></thead>
+          <tbody id="importBody"></tbody>
+        </table>
+      </div>
+      <p id="importError" class="form-error" role="alert"></p>
+      <div class="form-actions" style="justify-content:flex-end;">
+        <button id="importCancel" class="cancel-btn" type="button">Cancel</button>
+        <button id="importConfirm" class="primary-btn" type="button">Import into list</button>
+      </div>
+    </div>
+  </div>
+
   <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal-card">
       <h3 id="confirmTitle">Confirm delete</h3>
@@ -1445,6 +1847,8 @@
 
   <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-database-compat.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js"></script>
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyASUi1_Z17Oa629AkgKHyWlDkasP5Gx-Ts",
@@ -1554,6 +1958,7 @@
     }
 
     const ACCESS_OPTIONS = [
+      { key: "dashboard", label: "Dashboard", sections: ["dashboard"] },
       { key: "stamping", label: "Scale Stamping", sections: ["stamping"] },
       { key: "forms", label: "Forms Setup", sections: ["formDesigner"] },
       { key: "model", label: "Scale Model", sections: ["model"] },
@@ -1563,7 +1968,7 @@
     ];
 
     function fullAccess() {
-      return { stamping: true, forms: true, model: true, scaleInfo: true, owner: true, users: true };
+      return { dashboard: true, stamping: true, forms: true, model: true, scaleInfo: true, owner: true, users: true };
     }
 
     function userAccess(user) {
@@ -1584,7 +1989,7 @@
     }
 
     function firstAllowedSection(user) {
-      const order = ["stamping", "model", "jenisAlat", "owner", "formDesigner", "users"];
+      const order = ["dashboard", "stamping", "model", "jenisAlat", "owner", "formDesigner", "users"];
       return order.find((section) => sectionAllowed(section, user)) || "";
     }
 
@@ -1678,7 +2083,7 @@
       applyDefaultSidebar();
       renderUsers();
       applyNavAccess();
-      showSection(firstAllowedSection(user) || "stamping");
+      showSection(firstAllowedSection(user) || "dashboard");
     }
 
     function showLogin() {
@@ -1892,6 +2297,7 @@
     PHONE_QUERY.addEventListener("change", applyDefaultSidebar);
 
     const pageTitles = {
+      dashboard: "Dashboard",
       users: "User Control",
       stamping: "Scale Stamping",
       formDesigner: "Forms Setup",
@@ -2565,6 +2971,908 @@
       return `${year}-${match[2]}-${match[1]}`;
     }
 
+    const dashboardState = {
+      tab: "expired",
+      expiredMode: "date",
+      topN: 10,
+      periodFrom: "",
+      periodTo: "",
+      expandedCompany: ""
+    };
+
+    function maybeRenderDashboard() {
+      const section = document.getElementById("section-dashboard");
+      if (section && !section.classList.contains("hidden")) renderDashboard();
+    }
+
+    function scaleIdentityKey(row) {
+      const company = String(row.ownerName || "").trim().toLowerCase();
+      const jenis = String(row.jenisAlat || "").trim().toLowerCase();
+      const siri = String(row.noSiri || "N/A").trim().toLowerCase() || "n/a";
+      return `${company}|${jenis}|${siri}`;
+    }
+
+    function latestScaleRecords(rows) {
+      const map = new Map();
+      rows.forEach((row) => {
+        if (!row.tarikhKey) return;
+        const key = scaleIdentityKey(row);
+        const prev = map.get(key);
+        if (!prev || row.tarikhKey > prev.tarikhKey) map.set(key, row);
+      });
+      return [...map.values()];
+    }
+
+    function expiryCutoffDate() {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setFullYear(d.getFullYear() - 1);
+      return d;
+    }
+
+    function isScaleExpired(row) {
+      if (!row?.tarikhKey) return false;
+      const [y, m, day] = row.tarikhKey.split("-").map(Number);
+      const tarikh = new Date(y, m - 1, day);
+      return tarikh < expiryCutoffDate();
+    }
+
+    function companyDisplayName(row) {
+      return String(row.ownerName || "").trim() || "—";
+    }
+
+    function topCompaniesByRecords(limit) {
+      const counts = new Map();
+      stampings.forEach((row) => {
+        const name = companyDisplayName(row);
+        counts.set(name, (counts.get(name) || 0) + 1);
+      });
+      return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit);
+    }
+
+    function expiredLatestScales() {
+      return latestScaleRecords(stampings)
+        .filter(isScaleExpired)
+        .sort((a, b) => b.tarikhKey.localeCompare(a.tarikhKey));
+    }
+
+    function scaleRowCells(row, withBadge) {
+      const badge = withBadge ? ' <span class="dash-badge-expired">Expired</span>' : "";
+      return `
+        <td>${escapeHtml(row.tarikh || "")}</td>
+        <td>${escapeHtml(companyDisplayName(row))}</td>
+        <td>${escapeHtml(row.jenisAlat || "")}</td>
+        <td>${escapeHtml(row.noSiri || "")}</td>
+        <td>${escapeHtml(row.model || "")}</td>
+        ${withBadge ? `<td>${badge}</td>` : ""}`;
+    }
+
+    function renderDashboardTop() {
+      const latest = latestScaleRecords(stampings);
+      document.getElementById("dash-stat-stamps").textContent = String(stampings.length);
+      document.getElementById("dash-stat-jenis").textContent = String((catalogData.jenisAlat || []).length);
+      document.getElementById("dash-stat-scales").textContent = String(latest.length);
+      const top = topCompaniesByRecords(dashboardState.topN);
+      const body = document.getElementById("dash-top-table");
+      const empty = document.getElementById("dash-top-empty");
+      body.innerHTML = "";
+      empty.classList.toggle("hidden", top.length > 0);
+      top.forEach(([name, count], index) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${index + 1}</td><td>${escapeHtml(name)}</td><td>${count}</td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    function renderDashboardExpired() {
+      const expired = expiredLatestScales();
+      const byDate = document.getElementById("dash-expired-by-date");
+      const byCompany = document.getElementById("dash-expired-by-company");
+      byDate.classList.toggle("hidden", dashboardState.expiredMode !== "date");
+      byCompany.classList.toggle("hidden", dashboardState.expiredMode !== "company");
+      document.querySelectorAll("#dash-expired-tabs [data-expired-mode]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.expiredMode === dashboardState.expiredMode);
+      });
+      const dateBody = document.getElementById("dash-expired-date-table");
+      const dateEmpty = document.getElementById("dash-expired-date-empty");
+      dateBody.innerHTML = "";
+      if (dashboardState.expiredMode === "date") {
+        dateEmpty.classList.toggle("hidden", expired.length > 0);
+        expired.forEach((row) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = scaleRowCells(row, true);
+          dateBody.appendChild(tr);
+        });
+        return;
+      }
+      const groups = new Map();
+      expired.forEach((row) => {
+        const name = companyDisplayName(row);
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(row);
+      });
+      const names = [...groups.keys()].sort((a, b) => a.localeCompare(b));
+      byCompany.innerHTML = names.length
+        ? names.map((name) => {
+          const rows = groups.get(name).sort((a, b) => b.tarikhKey.localeCompare(a.tarikhKey));
+          const inner = rows.map((row) => `<tr>${scaleRowCells(row, false)}<td><span class="dash-badge-expired">Expired</span></td></tr>`).join("");
+          return `<section style="margin-bottom:16px;"><h4 style="margin:0 0 8px;font-size:15px;">${escapeHtml(name)} <span style="color:var(--muted);font-weight:600;">(${rows.length})</span></h4>
+            <div class="table-wrap"><table><thead><tr><th>Latest Tarikh</th><th>Company</th><th>Jenis Alat</th><th>No. Siri</th><th>Model</th><th></th></tr></thead><tbody>${inner}</tbody></table></div></section>`;
+        }).join("")
+        : `<p class="empty">No expired scales (by latest Tarikh).</p>`;
+    }
+
+    function renderDashboardCompanies() {
+      const latest = latestScaleRecords(stampings);
+      const byCompany = new Map();
+      latest.forEach((row) => {
+        const name = companyDisplayName(row);
+        if (!byCompany.has(name)) byCompany.set(name, []);
+        byCompany.get(name).push(row);
+      });
+      const names = [...byCompany.keys()].sort((a, b) => a.localeCompare(b));
+      const body = document.getElementById("dash-company-table");
+      const empty = document.getElementById("dash-company-empty");
+      body.innerHTML = "";
+      empty.classList.toggle("hidden", names.length > 0);
+      names.forEach((name) => {
+        const scales = byCompany.get(name).sort((a, b) => b.tarikhKey.localeCompare(a.tarikhKey));
+        const expiredCount = scales.filter(isScaleExpired).length;
+        const tr = document.createElement("tr");
+        tr.className = "dash-company-row";
+        tr.dataset.dashCompany = name;
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(name)}</strong></td>
+          <td>${scales.length}</td>
+          <td>${expiredCount ? `<span class="dash-badge-expired">${expiredCount}</span>` : "0"}</td>`;
+        body.appendChild(tr);
+        if (dashboardState.expandedCompany === name) {
+          const detail = document.createElement("tr");
+          detail.className = "dash-company-detail";
+          const rowsHtml = scales.map((row) => `<tr>
+            <td>${escapeHtml(row.tarikh || "")}</td>
+            <td>${escapeHtml(row.jenisAlat || "")}</td>
+            <td>${escapeHtml(row.noSiri || "")}</td>
+            <td>${escapeHtml(row.model || "")}</td>
+            <td>${isScaleExpired(row) ? '<span class="dash-badge-expired">Expired</span>' : "OK"}</td>
+          </tr>`).join("");
+          detail.innerHTML = `<td colspan="3"><div class="table-wrap"><table>
+            <thead><tr><th>Latest Tarikh</th><th>Jenis Alat</th><th>No. Siri</th><th>Model</th><th>Status</th></tr></thead>
+            <tbody>${rowsHtml}</tbody></table></div></td>`;
+          body.appendChild(detail);
+        }
+      });
+    }
+
+    function renderDashboardPeriod() {
+      const body = document.getElementById("dash-period-table");
+      const msg = document.getElementById("dash-period-empty");
+      body.innerHTML = "";
+      const from = dashboardState.periodFrom;
+      const to = dashboardState.periodTo;
+      if (!from || !to) {
+        msg.textContent = "Choose a date range to list stamping records.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      if (from > to) {
+        msg.textContent = "“From” must be on or before “To”.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      const rows = stampings
+        .filter((row) => row.tarikhKey && row.tarikhKey >= from && row.tarikhKey <= to)
+        .sort((a, b) => b.tarikhKey.localeCompare(a.tarikhKey));
+      msg.classList.toggle("hidden", rows.length > 0);
+      if (!rows.length) {
+        msg.textContent = "No records in this period.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(row.tarikh || "")}</td>
+          <td>${escapeHtml(companyDisplayName(row))}</td>
+          <td>${escapeHtml(row.jenisAlat || "")}</td>
+          <td>${escapeHtml(row.noSiri || "")}</td>
+          <td>${escapeHtml(row.model || "")}</td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    function renderDashboardTabs() {
+      document.querySelectorAll("#dash-main-tabs [data-dash-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.dashTab === dashboardState.tab);
+      });
+      document.getElementById("dash-panel-expired").classList.toggle("hidden", dashboardState.tab !== "expired");
+      document.getElementById("dash-panel-company").classList.toggle("hidden", dashboardState.tab !== "company");
+      document.getElementById("dash-panel-period").classList.toggle("hidden", dashboardState.tab !== "period");
+    }
+
+    function renderDashboard() {
+      renderDashboardTop();
+      renderDashboardTabs();
+      renderDashboardExpired();
+      renderDashboardCompanies();
+      renderDashboardPeriod();
+    }
+
+    let stampImportDraft = null;
+
+    const IMPORT_HEADER_MAP = {
+      norujukan: "noRujukan",
+      norujukanqku: "noRujukan",
+      nosirialat: "noSiri",
+      nosiri: "noSiri",
+      nostickermcm: "kodStiker",
+      namadanalamat: "namaAlamat",
+      kodalat: "kodAlat",
+      perihalalat: "hadTerima",
+      feerm: "fi",
+      nosijil: "noSijil",
+      keadaanalat: "keadaan",
+      tarikhpenyerahanalat: "tarikh",
+      tarikh: "tarikh"
+    };
+
+    function normImportHeader(text) {
+      return String(text || "").toLowerCase().replace(/[\s.\u00a0()/-]/g, "");
+    }
+
+    function normKey(text) {
+      return String(text || "").trim().toLowerCase();
+    }
+
+    function excelCellStr(value) {
+      if (value == null) return "";
+      return String(value).trim();
+    }
+
+    function importBlankTo(value, kind) {
+      const raw = excelCellStr(value);
+      if (!raw || raw === "-") return kind === "na" ? "N/A" : "";
+      return raw;
+    }
+
+    function importFillDownColumn(rows, key) {
+      let last = "";
+      rows.forEach((row) => {
+        const raw = excelCellStr(row[key]);
+        if (raw && raw !== "-") last = raw;
+        row[key] = last;
+      });
+    }
+
+    function splitImportLines(text) {
+      return String(text || "")
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line && line !== "-");
+    }
+
+    function parseNamaAlamatCell(text) {
+      const lines = splitImportLines(text);
+      return { ownerName: lines[0] || "", ownerAlamat: lines.slice(1).join(", ") };
+    }
+
+    function parseKodAlatCell(text) {
+      const lines = splitImportLines(text);
+      return { jenisAlat: lines[0] || "", jenama: lines[1] || "" };
+    }
+
+    function normalizeImportTarikh(raw) {
+      let tarikh = excelCellStr(raw);
+      if (!tarikh || tarikh === "-") return formatStampDate(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(tarikh)) {
+        const [y, m, d] = tarikh.split("-");
+        tarikh = `${d}/${m}/${y}`;
+      }
+      return tarikh;
+    }
+
+    /** Import Had Terima: 15 kg → 15kg so Scale Info / Scale Model do not duplicate. */
+    function canonicalHadTerima(text) {
+      let s = String(text || "").trim().replace(/\s+/g, " ");
+      s = s.replace(/(\d(?:[.,]\d+)?)\s+([a-zA-Z][a-zA-Z0-9]*)/g, (_, num, unit) => `${num.replace(",", ".")}${unit}`);
+      return s;
+    }
+
+    function importUpperText(text) {
+      return String(text || "").trim().toLocaleUpperCase("en-US");
+    }
+
+    function findCatalogJenisAlat(text) {
+      const key = normMatchText(text);
+      if (!key) return null;
+      return (catalogData.jenisAlat || []).find((item) => normMatchText(item.text) === key) || null;
+    }
+
+    function importJenisAlatIsUnknown(text) {
+      return Boolean(excelCellStr(text)) && !findCatalogJenisAlat(text);
+    }
+
+    function normalizeImportField(field, value) {
+      if (field === "tarikh") return normalizeImportTarikh(value);
+      if (field === "jenisAlat") return excelCellStr(value);
+      if (field === "hadTerima") return importUpperText(canonicalHadTerima(value));
+      if (field === "ownerAlamat") {
+        return String(value || "")
+          .split(/\r?\n/)
+          .map((line) => importUpperText(line))
+          .join("\n");
+      }
+      if (field === "fi") return importUpperText(excelCellStr(value));
+      return importUpperText(value);
+    }
+
+    function normalizeImportRowCase(row) {
+      row.ownerName = normalizeImportField("ownerName", row.ownerName);
+      row.ownerAlamat = normalizeImportField("ownerAlamat", row.ownerAlamat);
+      row.jenisAlat = normalizeImportField("jenisAlat", row.jenisAlat);
+      row.jenama = normalizeImportField("jenama", row.jenama);
+      row.hadTerima = normalizeImportField("hadTerima", row.hadTerima);
+      row.model = normalizeImportField("model", row.model);
+      row.buatan = normalizeImportField("buatan", row.buatan);
+      row.noSiri = normalizeImportField("noSiri", row.noSiri || "N/A");
+      row.kodStiker = normalizeImportField("kodStiker", row.kodStiker);
+      row.noPelekat = normalizeImportField("noPelekat", row.noPelekat);
+      row.noDaftar = normalizeImportField("noDaftar", row.noDaftar);
+      row.fi = normalizeImportField("fi", row.fi);
+      let keadaan = excelCellStr(row.keadaan);
+      if (!keadaan || keadaan === "-") keadaan = "BARU";
+      if (normKey(keadaan) === "new" || normKey(keadaan) === "baru") keadaan = "BARU";
+      row.keadaan = importUpperText(keadaan);
+      row.needsSenggatan = !jenisSkipsSenggatan(row.jenisAlat);
+      if (!row.needsSenggatan) row.senggatan = "N/A";
+      else if (normKey(row.senggatan) === "na" || excelCellStr(row.senggatan) === "N/A") row.senggatan = "N/A";
+      else row.senggatan = importUpperText(row.senggatan);
+      row.jenisAlatUnknown = importJenisAlatIsUnknown(row.jenisAlat);
+    }
+
+    function importRowStatusHtml(row) {
+      if (importJenisAlatIsUnknown(row.jenisAlat)) {
+        return '<span class="import-bad">Unknown Jenis Alat — check Kod Alat</span>';
+      }
+      if (row.needsModel) {
+        return row.matchSource === "new-jenama"
+          ? '<span class="import-bad">New Jenama — fill Model</span>'
+          : '<span class="import-bad">Needs input</span>';
+      }
+      return `<span style="color:var(--accent-strong);font-weight:700;">Ready${row.matchSource === "new-jenama" ? " (new Jenama)" : row.matchSource === "model" ? " (Scale Model)" : row.matchSource === "stamping" ? " (from list)" : ""}</span>`;
+    }
+
+    function syncImportSummary() {
+      if (!stampImportDraft) return;
+      const rows = stampImportDraft.rows;
+      const needs = rows.filter((row) => row.needsModel).length;
+      const unknownJenis = rows.filter((row) => importJenisAlatIsUnknown(row.jenisAlat)).length;
+      document.getElementById("importSummary").innerHTML = `
+        <span><strong>${rows.length}</strong> rows to import</span>
+        <span><strong>${needs}</strong> need Model / Senggatan</span>
+        ${unknownJenis ? `<span class="import-bad"><strong>${unknownJenis}</strong> unknown Jenis Alat (red)</span>` : ""}
+        <span class="${needs || unknownJenis ? "import-warn" : ""}">${unknownJenis ? "Fix Jenis Alat or add in Scale Info before import. " : ""}${needs ? "Match or fill Scale Model fields below." : unknownJenis ? "" : "All rows matched existing Scale Models."}</span>`;
+    }
+
+    function syncImportJenisInputStyle(input, row) {
+      if (!input) return;
+      const unknown = importJenisAlatIsUnknown(row?.jenisAlat ?? input.value);
+      input.classList.toggle("import-jenis-unknown", unknown);
+      input.title = unknown ? "Jenis Alat not in Scale Info — check Excel Kod Alat (first line)." : "";
+    }
+
+    function normMatchText(text) {
+      return String(text || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFKC")
+        .replace(/\s+/g, " ")
+        .replace(/&/g, "")
+        .replace(/[.,_\-()/]/g, "")
+        .replace(/ /g, "");
+    }
+
+    function modelMatchesSpecs(modelRow, jenama, jenisAlat, hadTerima) {
+      const j = normMatchText(jenama);
+      const t = normMatchText(jenisAlat);
+      const h = normMatchText(canonicalHadTerima(hadTerima));
+      if (!t || !h) return false;
+      if (normMatchText(modelRow.jenisAlat) !== t) return false;
+      if (normMatchText(canonicalHadTerima(modelRow.hadTerima)) !== h) return false;
+      if (j && normMatchText(modelRow.jenama) !== j) return false;
+      return true;
+    }
+
+    function pickFromModelPool(pool) {
+      if (!pool.length) return null;
+      if (pool.length === 1) return pool[0];
+      const jenamaSet = new Set(pool.map((row) => normMatchText(row.jenama)));
+      const modelSet = new Set(pool.map((row) => `${normMatchText(row.model)}|${normMatchText(row.senggatan)}`));
+      if (jenamaSet.size === 1 || modelSet.size === 1) return pool[0];
+      return pool[0];
+    }
+
+    function findModelBySpecs(jenama, jenisAlat, hadTerima) {
+      const t = normMatchText(jenisAlat);
+      const h = normMatchText(canonicalHadTerima(hadTerima));
+      if (!t || !h) return null;
+      const j = normMatchText(jenama);
+      let pool = models.filter(
+        (row) => normMatchText(row.jenisAlat) === t && normMatchText(canonicalHadTerima(row.hadTerima)) === h
+      );
+      if (!pool.length) return null;
+      if (j) {
+        const branded = pool.filter((row) => normMatchText(row.jenama) === j);
+        if (branded.length) return pickFromModelPool(branded);
+        const blankJenama = pool.filter((row) => !normMatchText(row.jenama));
+        if (blankJenama.length) return pickFromModelPool(blankJenama);
+        return null;
+      }
+      return pickFromModelPool(pool);
+    }
+
+    function findStampingSpecHint(jenama, jenisAlat, hadTerima) {
+      const matches = stampings
+        .filter((row) => modelMatchesSpecs({
+          jenama: row.jenama,
+          jenisAlat: row.jenisAlat,
+          hadTerima: row.hadTerima
+        }, jenama, jenisAlat, hadTerima) && excelCellStr(row.model))
+        .sort((a, b) => String(b.tarikhKey || "").localeCompare(String(a.tarikhKey || "")));
+      return matches[0] || null;
+    }
+
+    function applyImportModelMatch(row, match) {
+      row.model = match.model || "";
+      row.buatan = match.buatan || "";
+      row.senggatan = row.needsSenggatan ? (match.senggatan || "") : "N/A";
+      if (!row.jenama && match.jenama) row.jenama = match.jenama;
+      row.modelId = match.id || match.modelId || "";
+    }
+
+    function importJenamaIsNew(jenama) {
+      const name = excelCellStr(jenama);
+      if (!name) return false;
+      return !(catalogData.jenama || []).some((item) => normMatchText(item.jenama) === normMatchText(name));
+    }
+
+    function clearImportModelGuess(row) {
+      row.model = "";
+      row.buatan = "";
+      row.senggatan = row.needsSenggatan ? "" : "N/A";
+      row.modelId = "";
+    }
+
+    function resolveImportRowModel(row) {
+      row.needsSenggatan = !jenisSkipsSenggatan(row.jenisAlat);
+      if (importJenamaIsNew(row.jenama)) {
+        const wasAuto = row.matchSource === "model" || row.matchSource === "stamping";
+        if (wasAuto) clearImportModelGuess(row);
+        row.matchSource = "new-jenama";
+        row.needsModel = !excelCellStr(row.model) || (row.needsSenggatan && !excelCellStr(row.senggatan));
+        return;
+      }
+      const match = findModelBySpecs(row.jenama, row.jenisAlat, row.hadTerima);
+      if (match) {
+        applyImportModelMatch(row, match);
+        row.matchSource = "model";
+        row.needsModel = !excelCellStr(row.model) || (row.needsSenggatan && !excelCellStr(row.senggatan));
+        if (!row.needsModel) return;
+      }
+      const hint = findStampingSpecHint(row.jenama, row.jenisAlat, row.hadTerima);
+      if (hint) {
+        applyImportModelMatch(row, {
+          id: hint.modelId,
+          model: hint.model,
+          buatan: hint.buatan,
+          senggatan: hint.senggatan,
+          jenama: hint.jenama
+        });
+        row.matchSource = "stamping";
+        row.needsModel = !excelCellStr(row.model) || (row.needsSenggatan && !excelCellStr(row.senggatan));
+        if (!row.needsModel) return;
+      }
+      const jenamaRow = (catalogData.jenama || []).find((item) => normMatchText(item.jenama) === normMatchText(row.jenama));
+      if (jenamaRow && !row.buatan) row.buatan = jenamaRow.buatan || "";
+      row.matchSource = "";
+      row.needsModel = !excelCellStr(row.model) || (row.needsSenggatan && !excelCellStr(row.senggatan));
+    }
+
+    function tarikhFromImportFileName(fileName) {
+      const match = /(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4})/.exec(String(fileName || ""));
+      if (!match) return "";
+      return `${match[1].padStart(2, "0")}/${match[2].padStart(2, "0")}/${match[3]}`;
+    }
+
+    function isOleDocBuffer(buffer) {
+      const sig = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
+      const bytes = new Uint8Array(buffer);
+      return sig.every((byte, index) => bytes[index] === byte);
+    }
+
+    function importHeaderMapForLine(line) {
+      const map = {};
+      (line || []).forEach((cell, index) => {
+        const field = IMPORT_HEADER_MAP[normImportHeader(cell)];
+        if (field) map[field] = index;
+      });
+      return map.namaAlamat != null && map.kodAlat != null ? map : null;
+    }
+
+    function isImportNoiseRow(raw) {
+      const blob = [raw.namaAlamat, raw.kodAlat, raw.hadTerima, raw.noRujukan, raw.noSiri].join(" ").toLowerCase();
+      return blob.includes("jumlah rm") || blob.includes("tandatangan") || blob.includes("borang daftar") || blob.includes("penentusahan");
+    }
+
+    function collectRawImportRows(aoa, defaultTarikh) {
+      const rawRows = [];
+      let colMap = null;
+      let logicalRow = 0;
+      for (let r = 0; r < aoa.length; r++) {
+        const line = aoa[r] || [];
+        const header = importHeaderMapForLine(line);
+        if (header) {
+          colMap = header;
+          continue;
+        }
+        if (!colMap) continue;
+        const pick = (field) => (colMap[field] == null ? "" : excelCellStr(line[colMap[field]]));
+        const raw = {
+          sheetRow: ++logicalRow,
+          noRujukan: pick("noRujukan"),
+          noSiri: pick("noSiri"),
+          kodStiker: pick("kodStiker"),
+          namaAlamat: pick("namaAlamat"),
+          kodAlat: pick("kodAlat"),
+          hadTerima: pick("hadTerima"),
+          fi: pick("fi"),
+          noSijil: pick("noSijil"),
+          keadaan: pick("keadaan"),
+          tarikh: pick("tarikh") || defaultTarikh
+        };
+        if (!raw.namaAlamat && !raw.kodAlat && !raw.hadTerima && !raw.noSiri && !raw.noRujukan && !raw.noSijil) continue;
+        if (isImportNoiseRow(raw)) continue;
+        rawRows.push(raw);
+      }
+      if (!rawRows.length) throw new Error("Could not find import table rows. Check column headers (Nama Dan Alamat, Kod Alat, …).");
+      return rawRows;
+    }
+
+    function finalizeImportRawRows(rawRows) {
+      importFillDownColumn(rawRows, "namaAlamat");
+      importFillDownColumn(rawRows, "kodAlat");
+      importFillDownColumn(rawRows, "hadTerima");
+      return rawRows.map((raw) => {
+        const owner = parseNamaAlamatCell(raw.namaAlamat);
+        const kod = parseKodAlatCell(raw.kodAlat);
+        const row = {
+          sheetRow: raw.sheetRow,
+          tarikh: normalizeImportTarikh(raw.tarikh),
+          ownerName: owner.ownerName,
+          ownerAlamat: owner.ownerAlamat,
+          jenisAlat: kod.jenisAlat,
+          jenama: kod.jenama,
+          hadTerima: excelCellStr(raw.hadTerima),
+          noSiri: importBlankTo(raw.noSiri, "na"),
+          kodStiker: importBlankTo(raw.kodStiker, ""),
+          noPelekat: importBlankTo(raw.noRujukan, ""),
+          noDaftar: importBlankTo(raw.noSijil, ""),
+          fi: importBlankTo(raw.fi, ""),
+          keadaan: excelCellStr(raw.keadaan),
+          model: "",
+          buatan: "",
+          senggatan: "",
+          modelId: "",
+          needsModel: true,
+          needsSenggatan: true
+        };
+        normalizeImportRowCase(row);
+        resolveImportRowModel(row);
+        return row;
+      });
+    }
+
+    function parseImportRowsFromAoa(aoa, fileName) {
+      const defaultTarikh = tarikhFromImportFileName(fileName);
+      return finalizeImportRawRows(collectRawImportRows(aoa, defaultTarikh));
+    }
+
+    function htmlTableCellText(cell) {
+      return String(cell.innerHTML || "")
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<\/p>/gi, "\n")
+        .replace(/<p[^>]*>/gi, "")
+        .replace(/&nbsp;/g, " ")
+        .replace(/<[^>]+>/g, "")
+        .trim();
+    }
+
+    function htmlTableToAoa(table) {
+      return [...table.querySelectorAll("tr")].map((tr) => [...tr.querySelectorAll("th,td")].map((cell) => htmlTableCellText(cell)));
+    }
+
+    async function docxBufferToAoa(buffer) {
+      if (typeof mammoth === "undefined") throw new Error("Word reader not loaded. Refresh the page and try again.");
+      const result = await mammoth.convertToHtml({ arrayBuffer: buffer });
+      const doc = new DOMParser().parseFromString(result.value, "text/html");
+      const tables = [...doc.querySelectorAll("table")];
+      if (!tables.length) throw new Error("No tables found in this Word file. Save the borang with the table intact.");
+      const aoa = [];
+      tables.forEach((table, index) => {
+        if (index) aoa.push([]);
+        aoa.push(...htmlTableToAoa(table));
+      });
+      return aoa;
+    }
+
+    function downloadStampImportExample() {
+      if (typeof XLSX === "undefined") {
+        document.getElementById("stamp-error").textContent = "Excel library not loaded. Refresh and try again.";
+        return;
+      }
+      const today = formatStampDate(new Date());
+      const sheetData = [
+        ["No.Rujukan", "No.Siri Alat", "No.Sticker MCM", "Nama Dan Alamat", "Kod Alat", "Perihal Alat", "Fee(RM)", "No.Sijil", "Keadaan Alat", "Tarikh Penyerahan Alat"],
+        ["PL-22", "SN-1001", "KS-01", "Kedai Maju Sdn Bhd\n12 Jalan Pasar\n50000 Kuala Lumpur", "ATE Platform Scale\nA&D", "60 kg", "15.00", "D-100", "", today],
+        ["-", "-", "-", "-", "ATE Platform Scale\nA&D", "60 kg", "12.00", "D-101", "", today]
+      ];
+      const sheet = XLSX.utils.aoa_to_sheet(sheetData);
+      const book = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(book, sheet, "Import");
+      XLSX.writeFile(book, "TLT-Stamping-Import-Example.xlsx");
+    }
+
+    function renderImportModal() {
+      if (!stampImportDraft) return;
+      const rows = stampImportDraft.rows;
+      rows.forEach((row) => {
+        normalizeImportRowCase(row);
+        resolveImportRowModel(row);
+      });
+      syncImportSummary();
+      document.getElementById("importHead").innerHTML = `
+        <tr>
+          <th>Row</th><th>Tarikh</th><th>Owner</th><th>Alamat</th><th>Jenis Alat</th><th>Jenama</th><th>Had Terima</th>
+          <th>Model</th><th>Senggatan</th><th>Buatan</th><th>No. Siri</th><th>FI</th><th>Status</th>
+        </tr>`;
+      const body = document.getElementById("importBody");
+      body.innerHTML = "";
+      rows.forEach((row, index) => {
+        const tr = document.createElement("tr");
+        const status = importRowStatusHtml(row);
+        const sengDisabled = !row.needsSenggatan;
+        const jenisUnknownCls = importJenisAlatIsUnknown(row.jenisAlat) ? " import-jenis-unknown" : "";
+        tr.innerHTML = `
+          <td>${row.sheetRow}</td>
+          <td><input data-imp-field="tarikh" data-imp-index="${index}" value="${escapeHtml(row.tarikh)}"></td>
+          <td><input data-imp-field="ownerName" data-imp-index="${index}" value="${escapeHtml(row.ownerName)}"></td>
+          <td><textarea data-imp-field="ownerAlamat" data-imp-index="${index}">${escapeHtml(row.ownerAlamat)}</textarea></td>
+          <td><input data-imp-field="jenisAlat" data-imp-index="${index}" class="${jenisUnknownCls.trim()}" value="${escapeHtml(row.jenisAlat)}"${jenisUnknownCls ? ' title="Jenis Alat not in Scale Info — check Excel Kod Alat (first line)."' : ""}></td>
+          <td><input data-imp-field="jenama" data-imp-index="${index}" value="${escapeHtml(row.jenama)}"></td>
+          <td><input data-imp-field="hadTerima" data-imp-index="${index}" value="${escapeHtml(row.hadTerima)}"></td>
+          <td><input data-imp-field="model" data-imp-index="${index}" value="${escapeHtml(row.model)}"></td>
+          <td><input data-imp-field="senggatan" data-imp-index="${index}" value="${escapeHtml(row.senggatan)}"${sengDisabled ? " disabled" : ""}></td>
+          <td><input data-imp-field="buatan" data-imp-index="${index}" value="${escapeHtml(row.buatan)}"></td>
+          <td>${escapeHtml(row.noSiri)}</td>
+          <td>${escapeHtml(row.fi)}</td>
+          <td class="import-status">${status}</td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    function openStampImportModal(rows) {
+      stampImportDraft = { rows };
+      document.getElementById("importError").textContent = "";
+      renderImportModal();
+      document.getElementById("importModal").classList.remove("hidden");
+    }
+
+    function closeImportStartModal() {
+      document.getElementById("importStartModal").classList.add("hidden");
+    }
+
+    function openImportStartModal() {
+      document.getElementById("importStartModal").classList.remove("hidden");
+    }
+
+    function closeStampImportModal() {
+      document.getElementById("importModal").classList.add("hidden");
+      stampImportDraft = null;
+      const input = document.getElementById("stampImportFile");
+      if (input) input.value = "";
+    }
+
+    async function readStampImportFile(file) {
+      if (!file) return;
+      const fileName = file.name || "";
+      const ext = fileName.split(".").pop()?.toLowerCase() || "";
+      try {
+        const buffer = await file.arrayBuffer();
+        if (isOleDocBuffer(buffer)) {
+          throw new Error("This is an older .doc file (WPS/Word 97–2003). Please 另存为 → Word Document (.docx), then import the .docx file.");
+        }
+        let aoa;
+        if (ext === "docx") {
+          aoa = await docxBufferToAoa(buffer);
+        } else {
+          if (typeof XLSX === "undefined") throw new Error("Excel library not loaded. Refresh and try again.");
+          const book = XLSX.read(buffer, { type: "array", cellDates: false });
+          const sheet = book.Sheets[book.SheetNames[0]];
+          aoa = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "", raw: false });
+        }
+        const rows = parseImportRowsFromAoa(aoa, fileName);
+        if (!rows.length) throw new Error("No stamping rows found in this file.");
+        openStampImportModal(rows);
+      } catch (err) {
+        document.getElementById("stamp-error").textContent = err.message || "Could not read that import file.";
+      }
+    }
+
+    async function ensureCatalogText(list, path, text) {
+      const value = String(text || "").trim();
+      if (!value) return null;
+      let row = (list || []).find((item) => normKey(item.text) === normKey(value));
+      if (!row) {
+        const ref = await db.ref(path).push({ text: value });
+        row = { id: ref.key, text: value };
+        list.push(row);
+      }
+      return row;
+    }
+
+    async function ensureHadTerimaRecord(text) {
+      const value = canonicalHadTerima(text);
+      if (!value) return null;
+      const key = normMatchText(value);
+      let row = (catalogData.hadTerima || []).find((item) => normMatchText(canonicalHadTerima(item.text)) === key);
+      if (!row) {
+        const ref = await db.ref("scaleInfo/hadTerima").push({ text: value });
+        row = { id: ref.key, text: value };
+        catalogData.hadTerima.push(row);
+      }
+      return row;
+    }
+
+    async function ensureJenamaRecord(jenama, buatan) {
+      const name = String(jenama || "").trim();
+      if (!name) return null;
+      let row = (catalogData.jenama || []).find((item) => normKey(item.jenama) === normKey(name));
+      if (!row) {
+        const ref = await db.ref("scaleInfo/jenamaBuatan").push({ jenama: name, buatan: String(buatan || "").trim() });
+        row = { id: ref.key, jenama: name, buatan: String(buatan || "").trim() };
+        catalogData.jenama.push(row);
+      } else if (buatan && !row.buatan) {
+        await db.ref(`scaleInfo/jenamaBuatan/${row.id}`).update({ buatan: String(buatan).trim() });
+        row.buatan = String(buatan).trim();
+      }
+      return row;
+    }
+
+    async function ensureOwnerRecord(name, alamat) {
+      const ownerName = String(name || "").trim();
+      if (!ownerName) return null;
+      let row = (catalogData.owner || []).find((item) => normKey(item.name) === normKey(ownerName));
+      if (!row) {
+        const ref = await db.ref("owners").push({ name: ownerName, alamat: String(alamat || "").trim() });
+        row = { id: ref.key, name: ownerName, alamat: String(alamat || "").trim() };
+        catalogData.owner.push(row);
+      } else if (alamat && normKey(alamat) !== normKey(row.alamat)) {
+        await db.ref(`owners/${row.id}`).update({ alamat: String(alamat).trim() });
+        row.alamat = String(alamat).trim();
+      }
+      return row;
+    }
+
+    async function commitStampImport() {
+      if (!stampImportDraft) return;
+      const rows = stampImportDraft.rows;
+      rows.forEach((row) => {
+        normalizeImportRowCase(row);
+        resolveImportRowModel(row);
+      });
+      const unknownJenis = rows.find((row) => importJenisAlatIsUnknown(row.jenisAlat));
+      if (unknownJenis) {
+        const errEl = document.getElementById("importError");
+        errEl.textContent = `Row ${unknownJenis.sheetRow}: Jenis Alat is not in Scale Info — check Kod Alat in Excel (red box) or add Jenis Alat first.`;
+        renderImportModal();
+        errEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      const invalid = rows.find((row) => row.needsModel || !row.ownerName || !row.jenisAlat || !row.jenama || !row.hadTerima || !parseStampDate(row.tarikh));
+      if (invalid) {
+        const errEl = document.getElementById("importError");
+        errEl.textContent = "Complete every row: owner, Jenis/Jenama/Had Terima, valid Tarikh (DD/MM/YYYY), Model and Senggatan when required.";
+        renderImportModal();
+        errEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      const btn = document.getElementById("importConfirm");
+      btn.disabled = true;
+      document.getElementById("importError").textContent = "";
+      try {
+        for (const row of rows) {
+          const jenis = await ensureCatalogText(catalogData.jenisAlat, "scaleInfo/jenisAlat", row.jenisAlat);
+          const had = await ensureHadTerimaRecord(row.hadTerima);
+          const jenama = await ensureJenamaRecord(row.jenama, row.buatan);
+          const skipSeng = jenisSkipsSenggatan(jenis.text);
+          const seng = skipSeng
+            ? { id: "", text: "N/A" }
+            : await ensureCatalogText(catalogData.senggatan, "scaleInfo/senggatan", row.senggatan);
+          const keadaan = await ensureCatalogText(catalogData.keadaan, "scaleInfo/keadaanAlat", row.keadaan || "Baru");
+          let model = findModelBySpecs(row.jenama, row.jenisAlat, row.hadTerima);
+          if (!model && excelCellStr(row.model)) {
+            const ref = await modelsRef.push({
+              model: row.model.trim(),
+              jenamaId: jenama.id,
+              jenama: jenama.jenama,
+              buatan: jenama.buatan || row.buatan || "",
+              jenisAlatId: jenis.id,
+              jenisAlat: jenis.text,
+              hadTerimaId: had.id,
+              hadTerima: had.text,
+              senggatanId: seng.id,
+              senggatan: seng.text
+            });
+            model = {
+              id: ref.key,
+              model: row.model.trim(),
+              jenamaId: jenama.id,
+              jenama: jenama.jenama,
+              buatan: jenama.buatan || row.buatan || "",
+              jenisAlatId: jenis.id,
+              jenisAlat: jenis.text,
+              hadTerimaId: had.id,
+              hadTerima: had.text,
+              senggatanId: seng.id,
+              senggatan: seng.text
+            };
+            const existing = models.find((item) => item.id === model.id);
+            if (!existing) models.push(model);
+          }
+          if (!model) throw new Error(`Row ${row.sheetRow}: no Scale Model for ${row.jenama} / ${row.model}.`);
+          const owner = await ensureOwnerRecord(row.ownerName, row.ownerAlamat);
+          await stampingsRef.push({
+            tarikh: row.tarikh,
+            tarikhKey: parseStampDate(row.tarikh),
+            model: model.model,
+            modelId: model.id,
+            jenisAlatId: jenis.id,
+            jenisAlat: jenis.text,
+            hadTerimaId: had.id,
+            hadTerima: had.text,
+            senggatanId: seng.id,
+            senggatan: seng.text,
+            jenamaId: jenama.id,
+            jenama: jenama.jenama,
+            buatan: jenama.buatan || row.buatan || "",
+            noSiri: row.noSiri,
+            ownerId: owner.id,
+            ownerName: owner.name,
+            ownerAlamat: row.ownerAlamat || owner.alamat || "",
+            keadaanId: keadaan.id,
+            keadaan: keadaan.text,
+            kodStiker: row.kodStiker,
+            noPelekat: row.noPelekat,
+            noDaftar: row.noDaftar,
+            fi: row.fi,
+            checked: false
+          });
+        }
+        closeStampImportModal();
+        renderModels();
+        fillModelList();
+        refreshModelChoices();
+        refreshStampChoices();
+        const notice = document.getElementById("stamp-notice");
+        notice.textContent = `Imported ${rows.length} stamping record(s).`;
+        notice.classList.remove("hidden");
+      } catch (err) {
+        document.getElementById("importError").textContent = databaseMessage(err);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     function fillModelList() {
       const names = [...new Set(models.map((row) => String(row.model || "").trim()).filter(Boolean))];
       names.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
@@ -2822,6 +4130,7 @@
       stampingsRef.on("value", (snap) => {
         stampings = recordsFromSnap(snap);
         renderStampings();
+        maybeRenderDashboard();
       }, (err) => {
         document.getElementById("stamp-error").textContent = databaseMessage(err);
       });
@@ -2837,6 +4146,7 @@
           renderCatalog(catalog);
           if (["jenama", "jenisAlat", "hadTerima", "senggatan"].includes(catalog.id)) refreshModelChoices();
           if (["jenama", "jenisAlat", "hadTerima", "senggatan", "keadaan", "owner"].includes(catalog.id)) refreshStampChoices();
+          if (catalog.id === "jenisAlat") maybeRenderDashboard();
         }, (err) => {
           const error = document.getElementById(`${catalog.id}-error`);
           if (error) error.textContent = databaseMessage(err);
@@ -2882,6 +4192,7 @@
       stampActions.classList.toggle("hidden", !onStamping);
       stampActions.setAttribute("aria-hidden", String(!onStamping));
       if (!onStamping) document.getElementById("stamp-gen-error").textContent = "";
+      if (id === "dashboard") renderDashboard();
       if (id === "formDesigner") loadFormDesigner();
       if (PHONE_QUERY.matches) setSidebar(false);
     }
@@ -3162,6 +4473,62 @@
       }
     });
 
+    document.getElementById("stampImportOpen").addEventListener("click", openImportStartModal);
+
+    document.getElementById("importStartCancel").addEventListener("click", closeImportStartModal);
+
+    document.getElementById("importStartModal").addEventListener("click", (event) => {
+      if (event.target.id === "importStartModal") closeImportStartModal();
+    });
+
+    document.getElementById("stampImportExample").addEventListener("click", downloadStampImportExample);
+
+    document.getElementById("stampImportFile").addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      closeImportStartModal();
+      readStampImportFile(file);
+    });
+
+    document.getElementById("importCancel").addEventListener("click", closeStampImportModal);
+
+    document.getElementById("importConfirm").addEventListener("click", commitStampImport);
+
+    document.getElementById("importModal").addEventListener("click", (event) => {
+      if (event.target.id === "importModal") closeStampImportModal();
+    });
+
+    document.getElementById("importBody").addEventListener("input", (event) => {
+      const field = event.target.dataset.impField;
+      const index = Number(event.target.dataset.impIndex);
+      if (!stampImportDraft || field == null || Number.isNaN(index)) return;
+      const row = stampImportDraft.rows[index];
+      if (!row) return;
+      row[field] = normalizeImportField(field, event.target.value);
+      event.target.value = row[field];
+      if (field === "jenisAlat") row.jenisAlatUnknown = importJenisAlatIsUnknown(row.jenisAlat);
+      resolveImportRowModel(row);
+      const statusCell = event.target.closest("tr")?.querySelector(".import-status");
+      if (statusCell) statusCell.innerHTML = importRowStatusHtml(row);
+      if (field === "jenisAlat") syncImportJenisInputStyle(event.target, row);
+      const tr = event.target.closest("tr");
+      if (tr && ["jenama", "jenisAlat", "hadTerima"].includes(field)) {
+        const modelInput = tr.querySelector('[data-imp-field="model"]');
+        const sengInput = tr.querySelector('[data-imp-field="senggatan"]');
+        const buatanInput = tr.querySelector('[data-imp-field="buatan"]');
+        if (modelInput) modelInput.value = row.model || "";
+        if (buatanInput) buatanInput.value = row.buatan || "";
+        if (sengInput) {
+          sengInput.disabled = !row.needsSenggatan;
+          sengInput.value = row.senggatan || "";
+          if (!row.needsSenggatan) {
+            row.senggatan = "N/A";
+            sengInput.value = "N/A";
+          }
+        }
+      }
+      syncImportSummary();
+    });
+
     document.getElementById("stamp-search").addEventListener("input", (event) => {
       const state = stateFor("stamp", "tarikhKey");
       state.query = event.target.value;
@@ -3294,7 +4661,28 @@
     });
 
     const FORM_CODES = ["ATE", "ATN", "ATS", "ATP", "SLL"];
-    const FORM_KINDS = ["DE", "MCM"];
+    const FORM_KINDS_JENIS = ["DE", "MCM"];
+    const FORM_KINDS_SCHEDULE = ["SCHEDULE6", "SCHEDULE7"];
+    const SCHEDULE_FORM_CODE = "FORM";
+
+    function formKindUsesJenisCode(kind) {
+      return FORM_KINDS_JENIS.includes(kind);
+    }
+
+    function formKindIsLandscape(kind) {
+      return FORM_KINDS_SCHEDULE.includes(kind);
+    }
+
+    function formKindLabel(kind) {
+      if (kind === "SCHEDULE6") return "Schedule 6";
+      if (kind === "SCHEDULE7") return "Schedule 7";
+      return kind;
+    }
+
+    function formPageMm(kind) {
+      if (formKindIsLandscape(kind)) return { w: 297, h: 210 };
+      return { w: 210, h: 297 };
+    }
     const STAMP_FORM_FIELDS = [
       { key: "tarikh", label: "Tarikh Penyerahan" },
       { key: "model", label: "Model" },
@@ -3320,17 +4708,16 @@
     let designerSelectedId = null;
     let designerDrag = null;
 
-    const PRINT_FORM_CSS = `
-      @page { size: A4; margin: 0; }
+    const PRINT_FORM_CSS_BASE = `
       * { box-sizing: border-box; }
       body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; }
       .a4-sheet {
         position: relative;
-        width: 210mm;
-        height: 297mm;
         overflow: hidden;
         page-break-after: always;
       }
+      .a4-sheet-portrait { width: 210mm; height: 297mm; }
+      .a4-sheet-landscape { width: 297mm; height: 210mm; }
       .a4-sheet:last-child { page-break-after: auto; }
       .pf-text { position: absolute; white-space: pre-wrap; }
       .pf-field { position: absolute; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
@@ -3342,6 +4729,13 @@
       .pf-line { position: absolute; border-bottom: 0.3mm solid #0f172a; height: 0; padding: 0; }
       .pf-image { position: absolute; object-fit: contain; }
     `;
+
+    function printFormStyles(landscape) {
+      const page = landscape
+        ? "@page { size: A4 landscape; margin: 0; }"
+        : "@page { size: A4; margin: 0; }";
+      return page + PRINT_FORM_CSS_BASE;
+    }
 
     const FORM_IMAGE_MAX_BYTES = 380000;
     const FORM_IMAGE_MAX_PX = 900;
@@ -3355,6 +4749,12 @@
     }
 
     function defaultFormTemplate(kind, code) {
+      const { w: pageW, h: pageH } = formPageMm(kind);
+      const contentW = pageW - 20;
+      const isSchedule = formKindIsLandscape(kind);
+      const title = isSchedule
+        ? (kind === "SCHEDULE7" ? "SCHEDULE 7" : "SCHEDULE 6")
+        : `${kind} TEST FORM`;
       const fields = [
         { y: 38, field: "ownerName", label: "Pemilik: " },
         { y: 48, field: "ownerAlamat", label: "Alamat: " },
@@ -3366,22 +4766,26 @@
         { y: 112, field: "tarikh", label: "Tarikh: " }
       ];
       const elements = [
-        { id: newFormElId(), type: "text", text: `${kind} TEST FORM`, x: 10, y: 10, w: 190, size: 15, bold: true, align: "center" },
-        { id: newFormElId(), type: "text", text: code, x: 10, y: 22, w: 190, size: 12, bold: false, align: "center" }
+        { id: newFormElId(), type: "text", text: title, x: 10, y: 10, w: contentW, size: 15, bold: true, align: "center" }
       ];
-      fields.forEach((item) => {
+      if (!isSchedule) {
+        elements.push({ id: newFormElId(), type: "text", text: code, x: 10, y: 22, w: contentW, size: 12, bold: false, align: "center" });
+      }
+      const fieldStartY = isSchedule ? 28 : 38;
+      fields.forEach((item, index) => {
         elements.push({
           id: newFormElId(),
           type: "field",
           field: item.field,
           label: item.label,
           x: 15,
-          y: item.y,
-          w: 180,
+          y: fieldStartY + index * 10,
+          w: contentW - 5,
           size: 11,
           underline: true
         });
       });
+      void pageH;
       return { elements };
     }
 
@@ -3485,14 +4889,15 @@
       return "";
     }
 
-    function renderFormSheet(kind, code, row, forPrint) {
+    function renderFormSheet(kind, code, row) {
       const tpl = getFormTemplate(kind, code);
       const inner = tpl.elements.map((el) => renderPrintElement(el, row)).join("");
-      return `<section class="a4-sheet" data-kind="${escapeHtml(kind)}" data-code="${escapeHtml(code)}">${inner}</section>`;
+      const orient = formKindIsLandscape(kind) ? "a4-sheet-landscape" : "a4-sheet-portrait";
+      return `<section class="a4-sheet ${orient}" data-kind="${escapeHtml(kind)}" data-code="${escapeHtml(code)}">${inner}</section>`;
     }
 
-    function openPrintWindow(sheetsHtml, title) {
-      const html = `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>${PRINT_FORM_CSS}</style></head><body>${sheetsHtml}</body></html>`;
+    function openPrintWindow(sheetsHtml, title, landscape) {
+      const html = `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>${printFormStyles(landscape)}</style></head><body>${sheetsHtml}</body></html>`;
       const win = window.open("", "_blank");
       if (!win) {
         return "Pop-up blocked. Allow pop-ups for this site to print forms.";
@@ -3517,31 +4922,57 @@
       }
       const sheets = [];
       const problems = [];
-      selected.forEach((row) => {
-        const code = jenisFormCode(row.jenisAlat);
-        if (!FORM_CODES.includes(code)) {
-          problems.push(`${row.model || row.id}: Jenis Alat must start with ${FORM_CODES.join(", ")} (got “${code || "?"}”).`);
-          return;
-        }
-        sheets.push(renderFormSheet(kind, code, row, true));
-      });
+      const landscape = formKindIsLandscape(kind);
+      if (formKindUsesJenisCode(kind)) {
+        selected.forEach((row) => {
+          const code = jenisFormCode(row.jenisAlat);
+          if (!FORM_CODES.includes(code)) {
+            problems.push(`${row.model || row.id}: Jenis Alat must start with ${FORM_CODES.join(", ")} (got “${code || "?"}”).`);
+            return;
+          }
+          sheets.push(renderFormSheet(kind, code, row));
+        });
+      } else if (landscape) {
+        selected.forEach((row) => {
+          sheets.push(renderFormSheet(kind, SCHEDULE_FORM_CODE, row));
+        });
+      } else {
+        error.textContent = "Unknown form type.";
+        return;
+      }
       if (!sheets.length) {
         error.textContent = problems.join(" ");
         return;
       }
       if (problems.length) error.textContent = problems.join(" ");
-      const msg = openPrintWindow(sheets.join(""), `${kind} forms`);
+      const msg = openPrintWindow(sheets.join(""), `${formKindLabel(kind)} forms`, landscape);
       if (msg) error.textContent = msg;
     }
 
+    function syncFormDesignerPicks() {
+      const kind = document.getElementById("form-kind").value;
+      const codeWrap = document.getElementById("form-code-wrap");
+      const usesJenis = formKindUsesJenisCode(kind);
+      codeWrap.classList.toggle("hidden", !usesJenis);
+      const canvas = document.getElementById("form-canvas");
+      canvas.classList.toggle("a4-landscape", formKindIsLandscape(kind));
+      canvas.setAttribute("aria-label", formKindIsLandscape(kind) ? "A4 landscape form canvas" : "A4 portrait form canvas");
+    }
+
     function currentDesignerKindCode() {
-      return {
-        kind: document.getElementById("form-kind").value,
-        code: document.getElementById("form-code").value
-      };
+      const kind = document.getElementById("form-kind").value;
+      const code = formKindUsesJenisCode(kind)
+        ? document.getElementById("form-code").value
+        : SCHEDULE_FORM_CODE;
+      return { kind, code };
+    }
+
+    function designerPageMm() {
+      return formPageMm(currentDesignerKindCode().kind);
     }
 
     function loadFormDesigner() {
+      syncFormDesignerPicks();
       const { kind, code } = currentDesignerKindCode();
       designerDoc = getFormTemplate(kind, code);
       designerSelectedId = null;
@@ -3555,6 +4986,7 @@
 
     function paintFormCanvas() {
       const canvas = document.getElementById("form-canvas");
+      const page = designerPageMm();
       canvas.innerHTML = "";
       designerDoc.elements.forEach((el) => {
         const node = document.createElement("div");
@@ -3621,14 +5053,16 @@
           event.preventDefault();
           selectDesignerElement(el.id);
           const rect = canvas.getBoundingClientRect();
-          const mmPerPxX = 210 / rect.width;
-          const mmPerPxY = 297 / rect.height;
+          const mmPerPxX = page.w / rect.width;
+          const mmPerPxY = page.h / rect.height;
           designerDrag = {
             id: el.id,
             startX: event.clientX,
             startY: event.clientY,
             origX: x,
             origY: y,
+            pageW: page.w,
+            pageH: page.h,
             mmPerPxX,
             mmPerPxY,
             pointerId: event.pointerId
@@ -3641,8 +5075,10 @@
           const dy = (event.clientY - designerDrag.startY) * designerDrag.mmPerPxY;
           const target = designerElementById(el.id);
           if (!target) return;
-          target.x = Math.max(0, Math.min(210 - 5, designerDrag.origX + dx));
-          target.y = Math.max(0, Math.min(297 - 5, designerDrag.origY + dy));
+          const maxX = (designerDrag.pageW || page.w) - 5;
+          const maxY = (designerDrag.pageH || page.h) - 5;
+          target.x = Math.max(0, Math.min(maxX, designerDrag.origX + dx));
+          target.y = Math.max(0, Math.min(maxY, designerDrag.origY + dy));
           node.style.left = `${target.x}mm`;
           node.style.top = `${target.y}mm`;
           syncInspectorPosition(target);
@@ -3859,7 +5295,9 @@
           elements: designerDoc.elements,
           updatedAt: Date.now()
         });
-        notice.textContent = `Saved ${kind} / ${code}.`;
+        notice.textContent = formKindUsesJenisCode(kind)
+          ? `Saved ${kind} / ${code}.`
+          : `Saved ${formKindLabel(kind)}.`;
         notice.classList.remove("hidden");
       } catch (err) {
         error.textContent = databaseMessage(err);
@@ -3876,8 +5314,42 @@
       });
     }
 
+    document.getElementById("dash-top-size").addEventListener("change", (event) => {
+      dashboardState.topN = Number(event.target.value) || 10;
+      renderDashboardTop();
+    });
+
+    document.getElementById("dash-period-apply").addEventListener("click", () => {
+      dashboardState.periodFrom = document.getElementById("dash-period-from").value;
+      dashboardState.periodTo = document.getElementById("dash-period-to").value;
+      renderDashboardPeriod();
+    });
+
+    document.getElementById("section-dashboard").addEventListener("click", (event) => {
+      const mainTab = event.target.closest("#dash-main-tabs [data-dash-tab]");
+      if (mainTab) {
+        dashboardState.tab = mainTab.dataset.dashTab;
+        renderDashboard();
+        return;
+      }
+      const expiredMode = event.target.closest("#dash-expired-tabs [data-expired-mode]");
+      if (expiredMode) {
+        dashboardState.expiredMode = expiredMode.dataset.expiredMode;
+        renderDashboardExpired();
+        return;
+      }
+      const companyRow = event.target.closest("tr[data-dash-company]");
+      if (companyRow) {
+        const name = companyRow.dataset.dashCompany;
+        dashboardState.expandedCompany = dashboardState.expandedCompany === name ? "" : name;
+        renderDashboardCompanies();
+      }
+    });
+
     document.getElementById("genDE").addEventListener("click", () => generateStampForms("DE"));
     document.getElementById("genMCM").addEventListener("click", () => generateStampForms("MCM"));
+    document.getElementById("genSchedule6").addEventListener("click", () => generateStampForms("SCHEDULE6"));
+    document.getElementById("genSchedule7").addEventListener("click", () => generateStampForms("SCHEDULE7"));
 
     document.getElementById("form-kind").addEventListener("change", loadFormDesigner);
     document.getElementById("form-code").addEventListener("change", loadFormDesigner);
@@ -3898,8 +5370,9 @@
 
     document.getElementById("form-preview").addEventListener("click", () => {
       const { kind, code } = currentDesignerKindCode();
-      const sheet = renderFormSheet(kind, code, sampleStampRow(), true);
-      const msg = openPrintWindow(sheet, `Preview ${kind} ${code}`);
+      const sheet = renderFormSheet(kind, code, sampleStampRow());
+      const previewTitle = formKindUsesJenisCode(kind) ? `Preview ${kind} ${code}` : `Preview ${formKindLabel(kind)}`;
+      const msg = openPrintWindow(sheet, previewTitle, formKindIsLandscape(kind));
       if (msg) document.getElementById("form-design-error").textContent = msg;
     });
 
